@@ -241,6 +241,10 @@
   /* ---------- booking ---------- */
   var isPH = qs.get("call") === "powerhour";
   if (isPH) document.querySelectorAll("[data-call-title]").forEach(function (el) { el.textContent = el.getAttribute("data-call-title"); });
+  if (isPH) {
+    document.querySelectorAll("[data-ph]").forEach(function (el) { el.textContent = el.getAttribute("data-ph").replace("{first}", lead.first || "Sis"); });
+    document.title = document.title.replace("Crown Check Call", "Menopause Power Hour");
+  }
   document.querySelectorAll("[data-ph-link]").forEach(function (a) { a.href = C.powerHourCalendarUrl || (ROOT + "book.html?call=powerhour"); });
   var cal = document.querySelector("[data-calendar]");
   var calUrl = isPH ? C.powerHourCalendarUrl : C.calendarUrl;
