@@ -231,7 +231,8 @@
       if (i === 0) send("application:start", data);
       if (i < steps.length - 1) return show(i + 1);
       save({ applied: true }); send("application:complete", data);
-      go(data.invest === "not-yet" ? survey.getAttribute("data-not-ready") : survey.getAttribute("data-next"));
+      // not ready to invest: send to the $17 toolkit, unless she already owns it (then the free call is still the best next step)
+      go(data.invest === "not-yet" && !owns("toolkit") ? survey.getAttribute("data-not-ready") : survey.getAttribute("data-next"));
     }
     survey.querySelectorAll("[data-next-q]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); next(); }); });
     survey.querySelectorAll("[data-prev-q]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); if (i > 0) show(i - 1); }); });
