@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Funnel Build · Progress &amp; Next Steps · Coach Kelly G</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-plum.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:var(--cream)}
+  .sheet{width:min(1040px,100% - 32px);margin:36px auto 60px;background:var(--paper);border-radius:26px;box-shadow:var(--shadow-soft);border:1px solid rgba(201,164,92,.3);overflow:hidden}
+  .sheet-head{background:var(--plum-800);color:var(--cream);padding:38px clamp(22px,4vw,48px) 34px;position:relative;overflow:hidden}
+  .sheet-head h1{font-size:clamp(2.1rem,4.2vw,3.2rem);margin:6px 0 10px}
+  .sheet-head .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.82rem;opacity:.8}
+  .who{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .who img{height:44px}
+  .bar{margin-top:24px;display:flex;align-items:center;gap:16px}
+  .bar .track{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar .fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold-light),var(--gold-deep));width:0;transition:width 1s ease}
+  .bar b{font:600 1.5rem/1 var(--serif);color:var(--gold-light);white-space:nowrap}
+  .pad{padding:clamp(24px,4vw,44px) clamp(22px,4vw,48px)}
+  .pad+.pad{border-top:1px solid var(--line)}
+  h2.sec{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:6px}
+  .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:22px}
+  /* flow */
+  .flowline{display:grid;grid-template-columns:repeat(8,1fr);gap:0;position:relative;margin-top:8px}
+  .flowline::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:2px;background:var(--line)}
+  .fstep{text-align:center;position:relative;padding:0 4px}
+  .fstep .dot{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:700 .9rem/1 var(--sans);background:#fff;border:2px solid var(--line);color:var(--ink-soft);position:relative;z-index:1}
+  .fstep.done .dot{background:var(--plum-800);border-color:var(--plum-800);color:var(--gold-light)}
+  .fstep.prog .dot{background:#fff8ea;border-color:var(--gold);color:var(--gold-deep)}
+  .fstep b{display:block;font:600 1.02rem/1.2 var(--serif)}
+  .fstep small{display:block;font-size:.7rem;color:var(--ink-soft);margin-top:4px;line-height:1.35}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:.78rem;color:var(--ink-soft)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:2px solid var(--line)}
+  .legend .l-done{background:var(--plum-800);border-color:var(--plum-800)}
+  .legend .l-prog{background:#fff8ea;border-color:var(--gold)}
+  /* checklist */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .group h3{font:700 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 12px}
+  .list{list-style:none;padding:0;margin:0 0 26px}
+  .list li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.94rem;line-height:1.45}
+  .list li:last-child{border-bottom:0}
+  .box{width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(46,18,40,.3);display:grid;place-items:center;margin-top:1px;background:#fff}
+  .list li.done .box{background:var(--plum-800);border-color:var(--plum-800)}
+  .list li.done .box::after{content:"";width:10px;height:6px;border-left:2px solid var(--gold-light);border-bottom:2px solid var(--gold-light);transform:rotate(-45deg) translate(1px,-1px)}
+  .list li.prog .box{border-color:var(--gold);background:#fff8ea}
+  .list li.prog .box::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .list li b{color:var(--plum-800)}
+  .list li .note{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+  .list li a{color:var(--gold-deep);font-weight:600;font-size:.8rem;text-decoration:none;white-space:nowrap}
+  .tag{display:inline-block;font:700 .56rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;border-radius:5px;margin-left:6px;vertical-align:2px}
+  .tag.t-done{background:var(--lavender);color:var(--plum-700)}
+  .tag.t-prog{background:#fff1d6;color:#8a6420}
+  .tag.t-next{background:var(--blush);color:#9c2a5a}
+  .tag.t-bonus{background:var(--plum-800);color:var(--gold-light)}
+  .needs{background:var(--blush);border-radius:20px;padding:26px 28px}
+  .needs .list li{border-bottom-color:rgba(46,18,40,.12)}
+  .steps-next{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .steps-next li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;font-size:.94rem}
+  .steps-next li::before{content:counter(n);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);font:500 1.3rem/1 var(--serif);font-style:italic;color:var(--gold-deep)}
+  .steps-next b{display:block;font:600 1.15rem/1.25 var(--serif);color:var(--plum-800)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;font-size:.8rem;color:var(--ink-soft)}
+  .print-btn{background:none;border:1px solid var(--line-gold);border-radius:999px;padding:9px 16px;font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--plum-800);cursor:pointer}
+  @media (max-width:860px){
+    .cols{grid-template-columns:1fr}
+    .flowline{grid-template-columns:repeat(4,1fr);row-gap:22px}
+    .flowline::before{display:none}
+  }
+  @media (max-width:480px){.flowline{grid-template-columns:repeat(2,1fr)}}
+  @media print{
+    body{background:#fff}
+    .sheet{box-shadow:none;margin:0;width:100%;border:0;border-radius:0}
+    .print-btn,.pv-bar{display:none !important}
+    .pad{padding:18px 26px}
+    .sheet-head{padding:22px 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<style>.pv-bar{display:flex;gap:8px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#0e050b;color:#d9cdd5;font:600 12px/1.3 Montserrat,system-ui,sans-serif;text-align:center;border-bottom:1px solid rgba(231,207,152,.18)}.pv-bar a{color:#e7cf98}.pv-bar .pv-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#c9a45c;color:#1f0b1b;border-radius:4px;padding:3px 7px}.pv-bar .pv-home{border:1px solid rgba(231,207,152,.4);border-radius:999px;padding:4px 11px;text-decoration:none}</style>
+</head>
+<body data-page="roadmap">
+<div class="pv-bar"><span class="pv-tag">Funnel preview</span><span>Coach Kelly G's new funnel suite, designed by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span><a class="pv-home" href="./">All funnels</a></div>
+
+<div class="sheet">
+  <header class="sheet-head on-dark grain">
+    <div class="who"><img src="assets/img/mark-gold.png" alt=""><span class="script" style="font-size:2.2rem;color:var(--violet-soft)">Coach Kelly G</span></div>
+    <span class="eyebrow" style="margin:10px 0 0">Your custom funnel build</span>
+    <h1>Progress &amp; <em>next steps</em></h1>
+    <div class="meta"><span>Prepared by ArmaniB2B.com</span><span>Updated <span id="updated">December 3, 2026</span></span><span>Workshop sign-up → Beta offer → Onboarding</span></div>
+    <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><b id="pct">0%</b></div>
+  </header>
+
+  <section class="pad">
+    <h2 class="sec">The flow we're building for <em>you</em></h2>
+    <p class="sub">From the moment a woman signs up for your workshop to her first session in your beta. Your offer, pricing and materials stay yours. We build the system around them.</p>
+    <div class="flowline" id="flow"></div>
+    <div class="legend"><span><i class="l-done"></i>Built (in your preview)</span><span><i class="l-prog"></i>In progress</span><span><i></i>Up next</span></div>
+  </section>
+
+  <section class="pad">
+    <h2 class="sec">Your <em>checklist</em></h2>
+    <p class="sub">Everything in our plan, item by item. Built items are live in your preview link and ready for your feedback.</p>
+    <div class="cols" id="checklist"></div>
+  </section>
+
+  <section class="pad">
+    <div class="cols" style="align-items:start">
+      <div>
+        <h2 class="sec">What happens <em>next</em></h2>
+        <p class="sub">In this order, so nothing goes live until it's tested.</p>
+        <ol class="steps-next">
+          <li><div><b>You review the preview</b>Click through the workshop page and the funnel overview. Send us any changes in wording, photos or colors.</div></li>
+          <li><div><b>We lock in your beta offer</b>You send the beta details and founder's price, and we build the invite page and checkout around them.</div></li>
+          <li><div><b>We connect your tools</b>Payments, calendar, email and text reminders, and the sending setup that keeps your emails out of junk.</div></li>
+          <li><div><b>We write your emails and texts</b>Confirmation, reminders, the beta invite, and your welcome email, all in your voice for you to approve.</div></li>
+          <li><div><b>We test everything, end to end</b>Real sign-ups, a real test purchase and a real booking, on phone and desktop, before anything goes live.</div></li>
+          <li><div><b>Launch</b>We turn it on, watch the first registrations come in, and you focus on your workshop.</div></li>
+        </ol>
+      </div>
+      <div class="needs">
+        <h2 class="sec" style="font-size:1.7rem">What we need <em>from you</em></h2>
+        <p class="sub" style="margin-bottom:12px">The sooner these come in, the sooner you launch.</p>
+        <ul class="list" id="needs"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="foot">
+      <span>Questions? Just reply to our last message. We've got you.</span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="print-btn" href="./" style="text-decoration:none">View the funnel suite</a>
+        <button class="print-btn" type="button" onclick="window.print()">Save as PDF</button>
+      </span>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== Update statuses here: "done" | "prog" | "next". The progress bar counts the paid-scope items. ===== */
+var FLOW = [
+  { t: "Register",        s: "done", d: "Workshop sign-up page" },
+  { t: "Confirm",         s: "done", d: "Confirmation page" },
+  { t: "Remind",          s: "next", d: "Email + text reminders" },
+  { t: "Workshop",        s: "next", d: "Your live session" },
+  { t: "Beta invite",     s: "next", d: "Founder's price offer" },
+  { t: "Checkout",        s: "prog", d: "Secure payment" },
+  { t: "Welcome",         s: "next", d: "Email + intake form" },
+  { t: "Sessions",        s: "next", d: "Calendar invites" }
+];
+var CHECK = [
+  { group: "Workshop sign-up", items: [
+    { s: "done", t: "Registration page that looks like you", n: "Your colors, logo, photos and words. Collects name, email and mobile.", link: "workshop/" },
+    { s: "done", t: "Confirmation page", n: "Seat confirmed, add-to-calendar, Zoom link, and a nudge to book a call.", link: "workshop/thanks.html" },
+    { s: "done", t: "Text + email consent on every form", n: "So reminders can legally go out by text." },
+    { s: "next", t: "Confirmation and reminder emails + texts", n: "Right after sign-up, the day before, and an hour before." },
+    { s: "next", t: "Workshop date, time and Zoom link added", n: "Turns on the countdown timer and calendar file." }
+  ]},
+  { group: "Beta offer", items: [
+    { s: "next", t: "Post-workshop invite into your beta at the founder's price", n: "Sales page plus the email and text that send it." },
+    { s: "prog", t: "Checkout", n: "Custom checkout is designed and built. Connecting it to your payment account is next.", link: "shop/checkout.html?p=toolkit" }
+  ]},
+  { group: "After they join", items: [
+    { s: "next", t: "Welcome email", n: "Written in your voice for your approval." },
+    { s: "next", t: "Intake form", n: "We'll use the same step-by-step style as your call application.", link: "apply.html" },
+    { s: "next", t: "Calendar invites for your sessions", n: "Sent automatically once she joins." }
+  ]},
+  { group: "Your automations", items: [
+    { s: "next", t: "Emails come from you", n: "Sent from your own address and name." },
+    { s: "next", t: "Emails stop landing in junk", n: "Domain authentication (SPF, DKIM, DMARC) on your sending domain." },
+    { s: "prog", t: "Full test before launch", n: "Every page and form tested in preview. Final live test once payments and email are connected." }
+  ]},
+  { group: "Bonus: already built for you", bonus: true, items: [
+    { s: "done", t: "Workshop add-on offer", n: "$17 Reset Toolkit right after sign-up, with a $7 Cortisol guide if she says no.", link: "workshop/vip.html" },
+    { s: "done", t: "Free 10-Second Reset opt-in", n: "A list builder for your \"comment RESET\" posts.", link: "reset/" },
+    { s: "done", t: "Training video funnel + free Crown Check Call booking", n: "Application, calendar and confirmation pages.", link: "training/" },
+    { s: "done", t: "$17 Toolkit sales page with order bumps and upsells", n: "Cortisol guide, Deck Duo and Power Hour.", link: "shop/" },
+    { s: "done", t: "\"Did you book your call?\" reminders and exit offers", n: "So fewer women slip through the cracks." }
+  ]}
+];
+var NEEDS = [
+  { s: "next", t: "Your beta offer details", n: "Name, what's included, number of sessions, start date, number of spots and the founder's price." },
+  { s: "next", t: "Workshop date, time and Zoom link" },
+  { s: "next", t: "Login access to your email platform", n: "Whichever tool sends your emails today." },
+  { s: "next", t: "Access to your domain settings", n: "Where daughterruthbrand.com is registered, so we can fix junk-folder delivery." },
+  { s: "next", t: "Your payment account", n: "Stripe is recommended. We'll walk you through connecting it." },
+  { s: "next", t: "Your calendar link", n: "For beta sessions and Crown Check Calls." },
+  { s: "next", t: "Intake form questions", n: "Or we draft them and you approve." },
+  { s: "next", t: "2–3 client testimonials or DM screenshots", n: "Real words only. They go in the purple boxes." },
+  { s: "next", t: "Your feedback on the preview" }
+];
+
+(function () {
+  var base = "./";
+  document.getElementById("flow").innerHTML = FLOW.map(function (f, i) {
+    return '<div class="fstep ' + f.s + '"><div class="dot">' + (f.s === "done" ? "✓" : i + 1) + "</div><b>" + f.t + "</b><small>" + f.d + "</small></div>";
+  }).join("");
+  function li(it) {
+    var tag = it.s === "done" ? '<span class="tag t-done">Built</span>' : it.s === "prog" ? '<span class="tag t-prog">In progress</span>' : '<span class="tag t-next">Next</span>';
+    return '<li class="' + it.s + '"><span class="box"></span><span><b>' + it.t + "</b>" + tag + (it.n ? '<span class="note">' + it.n + "</span>" : "") + (it.link ? ' <a href="' + base + it.link + '" target="_blank" rel="noopener">See it →</a>' : "") + "</span></li>";
+  }
+  var left = "", right = "";
+  CHECK.forEach(function (g, i) {
+    var html = '<div class="group"><h3>' + g.group + (g.bonus ? ' <span class="tag t-bonus">Extra</span>' : "") + '</h3><ul class="list">' + g.items.map(li).join("") + "</ul></div>";
+    if (i % 2 === 0) left += html; else right += html;
+  });
+  document.getElementById("checklist").innerHTML = "<div>" + left + "</div><div>" + right + "</div>";
+  document.getElementById("needs").innerHTML = NEEDS.map(function (n) { return li({ s: n.s, t: n.t, n: n.n }).replace('<span class="tag t-next">Next</span>', ""); }).join("");
+  var paid = [].concat.apply([], CHECK.filter(function (g) { return !g.bonus; }).map(function (g) { return g.items; }));
+  var score = paid.reduce(function (a, it) { return a + (it.s === "done" ? 1 : it.s === "prog" ? 0.5 : 0); }, 0);
+  var pct = Math.round(score / paid.length * 100);
+  document.getElementById("pct").textContent = pct + "% complete";
+  setTimeout(function () { document.getElementById("fill").style.width = pct + "%"; }, 150);
+})();
+</script>
+</body>
+</html>
