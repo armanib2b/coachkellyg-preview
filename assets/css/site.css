@@ -417,3 +417,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--gold-deep)}
 }
 /* first screen never waits on JS */
 .hero .reveal{opacity:1;transform:none}
+.footer nav.social{margin:16px 0 4px}
+.footer nav.social a{border:1px solid rgba(231,207,152,.35);border-radius:999px;padding:8px 14px;font-weight:600;letter-spacing:.04em}
+.brand small{letter-spacing:.18em}
+@media (max-width:640px){.brand small{font-size:.5rem;letter-spacing:.12em}}
