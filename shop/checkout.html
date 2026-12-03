@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · Coach Kelly G</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo-plum.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  body{background:linear-gradient(180deg,var(--blush) 0,var(--paper) 420px)}
+  .steps-bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 30px;font:600 .66rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  .steps-bar span{padding:9px 14px;border-radius:999px;border:1px solid var(--line)}
+  .steps-bar span.on{background:var(--plum-800);color:var(--gold-light);border-color:transparent}
+</style>
+<style>.pv-bar{display:flex;gap:8px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#0e050b;color:#d9cdd5;font:600 12px/1.3 Montserrat,system-ui,sans-serif;text-align:center;border-bottom:1px solid rgba(231,207,152,.18)}.pv-bar a{color:#e7cf98}.pv-bar .pv-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#c9a45c;color:#1f0b1b;border-radius:4px;padding:3px 7px}.pv-bar .pv-home{border:1px solid rgba(231,207,152,.4);border-radius:999px;padding:4px 11px;text-decoration:none}</style>
+</head>
+<body data-page="checkout" data-exit="cart">
+<div class="pv-bar"><span class="pv-tag">Funnel preview</span><span>Coach Kelly G's new funnel suite, designed by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span><a class="pv-home" href="../">All funnels</a></div>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="../assets/img/mark-plum.png" alt=""><span><span class="script">Coach Kelly G</span><small>Mindful Midlife</small></span></a>
+    <span class="small muted">🔒 Secure checkout</span>
+  </div>
+</header>
+
+<main class="section tight" data-checkout="toolkit" data-bumps="cortisol,decks">
+  <div class="container">
+    <div class="steps-bar"><span class="on">1 · Your order</span><span>2 · Upgrade</span><span>3 · Access</span></div>
+    <div class="checkout-grid">
+      <form class="form-card" data-next="upgrade.html">
+        <span class="eyebrow">Complete your order</span>
+        <h2 style="font-size:2.2rem"><span data-prod-name>The Menopause Reset Toolkit</span></h2>
+        <p class="form-sub">Your download link arrives by email the moment you check out.</p>
+        <div class="row-2">
+          <div class="field"><label>First name</label><input name="first" autocomplete="given-name" required><div class="err">Required</div></div>
+          <div class="field"><label>Last name</label><input name="last" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label>Email for your download</label><input name="email" type="email" autocomplete="email" required><div class="err">Double-check that email</div></div>
+        <div class="field"><label>Mobile number</label><input name="phone" type="tel" autocomplete="tel" required><div class="err">Add your mobile for your receipt</div></div>
+
+        <p class="eyebrow" data-bump-head style="margin:18px 0 0;color:#9c2a5a">Wait! Before you check out <span class="arrow-hint">↓</span></p>
+        <div data-bump-wrap></div>
+
+        <label class="consent"><input type="checkbox" name="consent" value="yes" checked><span>Send me tips and offers from Coach Kelly G by email and text. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        <button class="btn btn-block" type="submit">Complete my order · <span data-total>$17</span></button>
+        <div class="secure-row"><span>🔒 256-bit encrypted</span><span>Stripe secure payments</span><span>Instant access</span></div>
+        <p class="pay-note">Card details are entered on Stripe's secure page in the next step. Kelly never sees or stores your card.</p>
+      </form>
+
+      <aside class="summary">
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:18px">
+          <img data-prod-img src="../assets/img/cover-toolkit.png" alt="" style="width:86px;border-radius:8px;box-shadow:var(--shadow-soft)">
+          <div><span class="eyebrow" style="margin:0 0 4px">Order summary</span><div style="font:600 1.3rem/1.2 var(--serif)" data-prod-name>The Menopause Reset Toolkit</div></div>
+        </div>
+        <div data-lines></div>
+        <hr class="rule" style="margin:22px 0">
+        <p class="eyebrow" style="margin-bottom:12px">What you get</p>
+        <ul class="checks small">
+          <li>Instant digital download</li>
+          <li>Print it or fill it in on your tablet</li>
+          <li>Free bonus: the 10-Second Reset guide</li>
+        </ul>
+        <figure class="testi todo" style="margin:18px 0 0;padding:20px"><span class="todo-tag">Customer review</span><div class="stars">★★★★★</div><blockquote style="font-size:1.05rem">One short line from a happy buyer goes here.</blockquote></figure>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="padding:34px 0">
+  <div class="container">
+    <nav style="margin:0 0 10px"><a href="../legal.html#privacy">Privacy</a><a href="../legal.html#terms">Terms</a><a href="mailto:kellyg@daughterruthbrand.com">Need help?</a></nav>
+    <div>© <span data-year>2026</span> Coach Kelly G · The Menopause Collectiv</div>
+  </div>
+</footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/funnel.js"></script>
+</body>
+</html>

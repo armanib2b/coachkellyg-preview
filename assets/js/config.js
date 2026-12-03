@@ -1,0 +1,72 @@
+/* ============================================================
+   COACH KELLY G FUNNEL SETTINGS
+   This is the only file that needs editing to take the funnel live.
+   Empty values = "preview mode": every page still works end to end,
+   leads are kept in the browser only, and buttons move to the next step.
+   ============================================================ */
+window.KG_CONFIG = {
+
+  // Where every opt-in, application, order and booking is sent (JSON POST).
+  // Works with Zapier / Make / n8n "catch hook" URLs, or any CRM webhook.
+  leadWebhook: "",
+
+  // Booking calendar shown on book.html (Calendly, Cal.com, Google booking page, etc.).
+  // Leave empty to show the built-in preview calendar.
+  calendarUrl: "",
+
+  // Kelly's videos (YouTube, Vimeo or Loom EMBED links). Empty = branded "video coming" frame.
+  video: {
+    vsl: "",        // the main VSL on /training/watch.html
+    welcome: "",    // short hello on /reset/welcome.html
+    upsell: "",     // 60-second Power Hour pitch on /shop/upgrade.html
+    booked: ""      // "how to prep for our call" on /booked.html
+  },
+
+  // Where the free downloads live (PDF links). Defaults point at her current Stan Store pages.
+  downloads: {
+    reset: "https://stan.store/CoachKellyG/p/pause-before-you-pop-off-the-10second-reset-",
+    journal: "https://stan.store/CoachKellyG/p/a-powerful-pause-a-mindful-menopause-journal"
+  },
+
+  // Best option for the cart: a small checkout endpoint that creates a Stripe Checkout session
+  // for whatever is in the cart (main product + any order bumps) and returns {url}.
+  // When set, checkout.html POSTs {items:[keys], customer:{...}, next} here and redirects to the url.
+  checkoutEndpoint: "",
+
+  // Fallback: single Stripe Payment Links per product (used for one-click upsells/downsells,
+  // and at checkout when no endpoint is set). Empty = preview mode.
+  // Today these products sell on her Stan Store; swap in Stripe links when ready.
+  pay: {
+    toolkit: "",            // Menopause Reset Toolkit $17
+    toolkit_cortisol: "",   // Toolkit + Cortisol mini guide (order bump) $24
+    cortisol: "",           // Sis, It's Your Cortisol $7
+    powerhour: "",          // Menopause Power Hour $27
+    decks: ""               // Deck Duo $12
+  },
+
+  // Workshop details for /workshop/
+  workshop: {
+    title: "Feel Like Yourself Again",
+    dateLabel: "Thursday · 7:00 PM ET",   // e.g. "Wednesday, January 28 · 7:00 PM ET"
+    startISO: "",                          // e.g. "2027-01-28T19:00:00-05:00" (turns on the countdown + calendar file)
+    joinUrl: ""                            // Zoom link, revealed on the thank-you page
+  },
+
+  // Separate calendar for paid Power Hour clients (empty = built-in preview calendar)
+  powerHourCalendarUrl: "",
+
+  contactEmail: "kellyg@daughterruthbrand.com"
+};
+
+/* Product catalog — real names and prices from her Stan Store (Dec 2026).
+   "decks" is a suggested bundle of her two $9 decks; confirm the price with Kelly. */
+window.KG_PRODUCTS = {
+  toolkit:   { name: "The Menopause Reset Toolkit", short: "Reset Toolkit", price: 17, was: null, img: "cover-toolkit.png" },
+  cortisol:  { name: "Sis, It's Your Cortisol", short: "Cortisol Mini Guide", price: 7, was: null, img: "cover-cortisol.png",
+               bumpTitle: "Yes! Add the Cortisol mini guide for just $7",
+               bumpText: "Puffy face, stress belly, bloat that won't quit? This real-talk guide explains what cortisol is doing and the simple habits that calm it down. The perfect partner to your trackers." },
+  powerhour: { name: "Menopause Power Hour (1:1 with Kelly)", short: "Power Hour", price: 27, was: 47, img: "kelly-hat.jpg" },
+  decks:     { name: "The Deck Duo: Thrive & Conquer + Mindfully F.L.Y.", short: "Deck Duo", price: 12, was: 18, img: "deck-duo.png",
+               bumpTitle: "Add the Deck Duo for $12 (normally $18)",
+               bumpText: "Both of my card decks: symptom breakdowns for the hard days, plus F.L.Y. (First Love Yourself) affirmations for your mirror, journal or bag." }
+};

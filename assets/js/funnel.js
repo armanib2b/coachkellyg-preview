@@ -1,0 +1,367 @@
+/* Coach Kelly G funnel engine
+   lead capture · prefill · personalisation · checkout with order bumps · one-click upsells/downsells ·
+   application · booking · exit-intent saves · "you haven't booked yet" nudges · workshop tools */
+(function () {
+  "use strict";
+  var C = window.KG_CONFIG || {};
+  var P = window.KG_PRODUCTS || {};
+  var script = document.currentScript || document.querySelector('script[src*="funnel.js"]');
+  var ROOT = script ? script.getAttribute("src").replace(/assets\/js\/funnel\.js.*$/, "") : "";
+  var qs = new URLSearchParams(location.search);
+  var PAGE = document.body.getAttribute("data-page") || "";
+
+  /* ---------- storage (the page never depends on it) ---------- */
+  function load() { try { return JSON.parse(localStorage.getItem("kg_lead") || "{}"); } catch (e) { return {}; } }
+  function save(obj) { var cur = load(); for (var k in obj) if (obj[k] !== undefined && obj[k] !== "") cur[k] = obj[k]; try { localStorage.setItem("kg_lead", JSON.stringify(cur)); } catch (e) {} lead = cur; return cur; }
+  function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  var lead = load();
+  if (qs.get("src") && !lead.firstSource) save({ firstSource: qs.get("src") });
+  function owns(key) { return (lead.orders || []).indexOf(key) > -1; }
+  function addOrder(keys) { var o = (load().orders || []).slice(); [].concat(keys).forEach(function (k) { if (k && o.indexOf(k) < 0) o.push(k); }); save({ orders: o }); }
+
+  function send(event, data) {
+    var payload = Object.assign({ event: event, page: location.pathname, at: new Date().toISOString() }, load(), data || {});
+    if (!C.leadWebhook) { if (window.console) console.info("[KG preview] " + event, payload); return; }
+    try { fetch(C.leadWebhook, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) }); } catch (e) {}
+  }
+  function safeNext(u) { return u && !/^[a-z]+:|^\/\//i.test(u) ? u : null; }
+  function go(url) { if (url) location.href = url; }
+  function money(n) { return "$" + (n % 1 ? n.toFixed(2) : n); }
+  function nextOf(el) { return safeNext(qs.get("next")) || el.getAttribute("data-next") || el.getAttribute("href"); }
+
+  /* ---------- personalisation + conditional blocks ---------- */
+  function paint() {
+    document.querySelectorAll("[data-first]").forEach(function (el) {
+      if (lead.first) el.textContent = el.getAttribute("data-first").replace("{first}", lead.first);
+    });
+    document.querySelectorAll("[data-booking]").forEach(function (el) { var b = qs.get("call") === "powerhour" ? lead.phBooking : lead.booking; if (b) el.textContent = b; });
+    // data-if="booked" | "!booked" | "applied" | "!applied" | "workshop" | "owns:toolkit" | "!owns:decks" (space = AND)
+    document.querySelectorAll("[data-if]").forEach(function (el) {
+      var ok = el.getAttribute("data-if").split(/\s+/).every(function (c) {
+        var neg = c[0] === "!"; if (neg) c = c.slice(1);
+        var v = c.indexOf("owns:") === 0 ? owns(c.slice(5)) : c === "booked" ? !!lead.booking : c === "applied" ? !!lead.applied : c === "workshop" ? !!lead.workshop : c === "lead" ? !!lead.email : false;
+        return neg ? !v : v;
+      });
+      el.hidden = !ok;
+    });
+  }
+  paint();
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- phone formatting ---------- */
+  document.addEventListener("input", function (e) {
+    var inp = e.target; if (!inp.matches || !inp.matches('input[type="tel"]')) return;
+    var d = inp.value.replace(/\D/g, "").slice(0, 11);
+    if (d.length === 11 && d[0] === "1") d = d.slice(1);
+    inp.value = d.length > 6 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : d.length > 3 ? "(" + d.slice(0, 3) + ") " + d.slice(3) : d;
+  });
+  document.querySelectorAll("form [name], [data-survey] [name]").forEach(function (f) {
+    if (lead[f.name] && !f.value && f.type !== "checkbox" && f.type !== "radio") f.value = lead[f.name];
+  });
+
+  /* ---------- validation ---------- */
+  function check(f) {
+    if (f.type === "checkbox") return f.checked;
+    if (f.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim());
+    if (f.type === "tel") return f.value.replace(/\D/g, "").length >= 10;
+    return f.value.trim().length > 0;
+  }
+  function validate(scope) {
+    var ok = true;
+    scope.querySelectorAll("[required]").forEach(function (f) {
+      var good = check(f); (f.closest(".field") || f.closest(".consent") || f.parentNode).classList.toggle("invalid", !good);
+      if (!good && ok) { f.focus(); ok = false; }
+    });
+    return ok;
+  }
+  function formData(form) { var d = {}; new FormData(form).forEach(function (v, k) { d[k] = typeof v === "string" ? v.trim() : v; }); if (d.first) d.first = d.first.charAt(0).toUpperCase() + d.first.slice(1); return d; }
+
+  /* ---------- lead forms ---------- */
+  function wireLeadForm(form) {
+    form.setAttribute("novalidate", "");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validate(form)) return;
+      var data = formData(form), tag = form.getAttribute("data-lead");
+      var tags = (load().tags || []); if (tags.indexOf(tag) < 0) tags.push(tag);
+      data.tags = tags; if (tag.indexOf("workshop") > -1) data.workshop = true;
+      save(data); send("lead:" + tag, data);
+      var btn = form.querySelector('[type="submit"]'); if (btn) { btn.disabled = true; btn.textContent = "One moment, Sis…"; }
+      setTimeout(function () { go(nextOf(form)); }, 420);
+    });
+  }
+  document.querySelectorAll("form[data-lead]").forEach(wireLeadForm);
+
+  /* ---------- modals ---------- */
+  function openM(m) { if (!m) return; document.querySelectorAll(".modal.open").forEach(function (o) { o.classList.remove("open"); }); m.classList.add("open"); var f = m.querySelector("input:not([type=checkbox])"); if (f) setTimeout(function () { f.focus(); }, 60); }
+  function closeM(m) { if (m) m.classList.remove("open"); }
+  var optin = document.querySelector(".modal[data-optin]");
+  document.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openM(optin); send("modal:open"); }); });
+  document.addEventListener("click", function (e) {
+    var m = e.target.classList && e.target.classList.contains("modal") ? e.target : null;
+    if (m) closeM(m);
+    if (e.target.closest && e.target.closest(".modal-close")) closeM(e.target.closest(".modal"));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(closeM); });
+
+  /* ---------- videos + downloads ---------- */
+  document.querySelectorAll("[data-video]").forEach(function (box) {
+    var url = (C.video || {})[box.getAttribute("data-video")];
+    if (url) box.innerHTML = '<iframe src="' + url + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video from Coach Kelly G"></iframe>';
+  });
+  document.querySelectorAll("[data-download]").forEach(function (a) {
+    var url = (C.downloads || {})[a.getAttribute("data-download")]; if (url) a.href = url;
+    a.addEventListener("click", function () { send("download:" + a.getAttribute("data-download")); });
+  });
+
+  /* ---------- one-click upsells / downsells ---------- */
+  document.querySelectorAll("[data-buy]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var key = b.getAttribute("data-buy");
+      addOrder(key); send("order:" + key, { product: key, price: (P[key] || {}).price });
+      b.textContent = "Adding it to your order…";
+      setTimeout(function () { go((C.pay || {})[key] || nextOf(b)); }, 350);
+    });
+  });
+  // "No thanks" that reveals a downsell instead of leaving the page
+  document.querySelectorAll("[data-reveal]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      var t = document.querySelector(b.getAttribute("data-reveal"));
+      send("decline:" + (b.getAttribute("data-decline") || "offer"));
+      var unless = t && t.getAttribute("data-unless");
+      if (t && !(unless && owns(unless))) {
+        e.preventDefault();
+        document.querySelectorAll("[data-offer]").forEach(function (o) { o.hidden = true; });
+        t.hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+  document.querySelectorAll("[data-decline]:not([data-reveal])").forEach(function (b) { b.addEventListener("click", function () { send("decline:" + b.getAttribute("data-decline")); }); });
+
+  /* ---------- checkout with order bumps ---------- */
+  var co = document.querySelector("[data-checkout]");
+  if (co) {
+    var key = P[qs.get("p")] ? qs.get("p") : co.getAttribute("data-checkout");
+    var prod = P[key];
+    var bumpKeys = (co.getAttribute("data-bumps") || "").split(",").filter(function (k) { return P[k] && k !== key && !owns(k); });
+    co.querySelectorAll("[data-prod-name]").forEach(function (el) { el.textContent = prod.name; });
+    co.querySelectorAll("[data-prod-price]").forEach(function (el) { el.textContent = money(prod.price); });
+    co.querySelectorAll("[data-prod-img]").forEach(function (el) { el.src = ROOT + "assets/img/" + prod.img; });
+    var bumpWrap = co.querySelector("[data-bump-wrap]");
+    bumpWrap.innerHTML = bumpKeys.map(function (k) {
+      var b = P[k];
+      return '<div class="bump"><label><input type="checkbox" value="' + k + '"><img class="bump-img" src="' + ROOT + "assets/img/" + b.img + '" alt=""><span><span class="bump-title">' + b.bumpTitle + "</span><p>" + b.bumpText + "</p></span></label></div>";
+    }).join("");
+    var bh = co.querySelector("[data-bump-head]"); if (bh && !bumpKeys.length) bh.hidden = true;
+    function chosen() { return [].map.call(bumpWrap.querySelectorAll("input:checked"), function (i) { return i.value; }); }
+    function total() {
+      var items = [key].concat(chosen()), t = 0, rows = "";
+      items.forEach(function (k) { t += P[k].price; rows += '<div class="line-item"><span>' + P[k].name + "</span><span>" + money(P[k].price) + "</span></div>"; });
+      rows += '<div class="line-item total"><span>Total today</span><span>' + money(t) + "</span></div>";
+      co.querySelector("[data-lines]").innerHTML = rows;
+      co.querySelectorAll("[data-total]").forEach(function (el) { el.textContent = money(t); });
+    }
+    bumpWrap.addEventListener("change", function (e) { e.target.closest(".bump").classList.toggle("on", e.target.checked); total(); send((e.target.checked ? "bump:add:" : "bump:remove:") + e.target.value); });
+    total();
+    save({ cart: key }); send("checkout:view", { product: key });
+    var form = co.querySelector("form");
+    form.setAttribute("novalidate", "");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validate(form)) return;
+      var data = formData(form), items = [key].concat(chosen());
+      save({ first: data.first, last: data.last, email: data.email, phone: data.phone, cart: "" });
+      addOrder(items); send("checkout:submit", { items: items });
+      var btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "Securing your order…";
+      var next = nextOf(form);
+      if (C.checkoutEndpoint) {
+        fetch(C.checkoutEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: items, customer: data, next: new URL(next, location.href).href }) })
+          .then(function (r) { return r.json(); }).then(function (j) { go(j.url || next); }).catch(function () { go(next); });
+        return;
+      }
+      setTimeout(function () { go((C.pay || {})[items.join("_")] || (items.length === 1 && (C.pay || {})[key]) || next); }, 500);
+    });
+  }
+
+  /* ---------- application (multi-step, progress saved) ---------- */
+  var survey = document.querySelector("[data-survey]");
+  if (survey) {
+    var steps = [].slice.call(survey.querySelectorAll(".q"));
+    if (lead.email && lead.phone && lead.first) steps.filter(function (s) { return s.hasAttribute("data-contact"); }).forEach(function (s) { s.remove(); });
+    steps = [].slice.call(survey.querySelectorAll(".q"));
+    var bar = document.querySelector(".progress span"), label = document.querySelector("[data-step-label]"), i = 0;
+    function show(n) {
+      steps.forEach(function (s, k) { s.classList.toggle("active", k === n); });
+      if (bar) bar.style.width = Math.round(((n + 1) / steps.length) * 100) + "%";
+      if (label) label.textContent = "Question " + (n + 1) + " of " + steps.length;
+      i = n; if (n > 0) window.scrollTo({ top: Math.max(0, survey.getBoundingClientRect().top + scrollY - 110), behavior: "smooth" });
+    }
+    survey.querySelectorAll(".opt").forEach(function (o) {
+      var inp = o.querySelector("input");
+      o.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (inp.type === "radio") {
+          survey.querySelectorAll('input[name="' + inp.name + '"]').forEach(function (r) { r.checked = false; r.closest(".opt").classList.remove("checked"); });
+          inp.checked = true; o.classList.add("checked"); setTimeout(next, 260);
+        } else { inp.checked = !inp.checked; o.classList.toggle("checked", inp.checked); }
+      });
+    });
+    function stepOk(s) {
+      if (s.querySelector(".opts")) {
+        var any = [].some.call(s.querySelectorAll(".opts input"), function (n) { return n.checked; });
+        if (!any) s.querySelector(".opts").animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], 260);
+        return any;
+      }
+      return validate(s);
+    }
+    function collect() {
+      var data = {};
+      survey.querySelectorAll("input,textarea,select").forEach(function (f) {
+        if (!f.name) return;
+        if (f.type === "radio" || f.type === "checkbox") { if (f.checked) data[f.name] = data[f.name] ? data[f.name] + ", " + f.value : f.value; }
+        else if (f.value) data[f.name] = f.value.trim();
+      });
+      return data;
+    }
+    function next() {
+      if (!stepOk(steps[i])) return;
+      var data = collect(); data.applyStarted = true; save(data);
+      if (i === 0) send("application:start", data);
+      if (i < steps.length - 1) return show(i + 1);
+      save({ applied: true }); send("application:complete", data);
+      go(data.invest === "not-yet" ? survey.getAttribute("data-not-ready") : survey.getAttribute("data-next"));
+    }
+    survey.querySelectorAll("[data-next-q]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); next(); }); });
+    survey.querySelectorAll("[data-prev-q]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); if (i > 0) show(i - 1); }); });
+    show(0);
+  }
+
+  /* ---------- booking ---------- */
+  var isPH = qs.get("call") === "powerhour";
+  if (isPH) document.querySelectorAll("[data-call-title]").forEach(function (el) { el.textContent = el.getAttribute("data-call-title"); });
+  document.querySelectorAll("[data-ph-link]").forEach(function (a) { a.href = C.powerHourCalendarUrl || (ROOT + "book.html?call=powerhour"); });
+  var cal = document.querySelector("[data-calendar]");
+  var calUrl = isPH ? C.powerHourCalendarUrl : C.calendarUrl;
+  if (cal) {
+    if (isPH) cal.setAttribute("data-next", (cal.getAttribute("data-next") || "booked.html") + "?call=powerhour");
+    if (calUrl) {
+      var sep = calUrl.indexOf("?") > -1 ? "&" : "?";
+      var pre = "name=" + encodeURIComponent(((lead.first || "") + " " + (lead.last || "")).trim()) + "&email=" + encodeURIComponent(lead.email || "");
+      cal.innerHTML = '<iframe src="' + calUrl + sep + pre + '" style="width:100%;min-height:760px;border:0;border-radius:20px;background:#fff" title="Book your Crown Check Call"></iframe>';
+      window.addEventListener("message", function (e) {
+        if (e.data && (e.data.event === "calendly.event_scheduled" || e.data.type === "booking_successful")) { var o = {}; o[isPH ? "phBooking" : "booking"] = "your scheduled time"; save(o); send(isPH ? "booking:powerhour" : "booking"); go(cal.getAttribute("data-next")); }
+      });
+    } else {
+      var days = cal.querySelector(".days"), times = cal.querySelector(".times"), picked = cal.querySelector("[data-picked]"), confirm = cal.querySelector("[data-confirm]");
+      var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+      if (now.getDate() > 22) { m += 1; if (m > 11) { m = 0; y += 1; } }
+      cal.querySelector("[data-month]").textContent = new Date(y, m, 1).toLocaleString("en-US", { month: "long", year: "numeric" });
+      var first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), html = "";
+      ["S", "M", "T", "W", "T", "F", "S"].forEach(function (d) { html += '<span class="dow">' + d + "</span>"; });
+      for (var b = 0; b < first; b++) html += "<span></span>";
+      for (var d = 1; d <= dim; d++) {
+        var dt = new Date(y, m, d), wd = dt.getDay(), avail = dt > now && wd > 0 && wd < 6 && d % 4 !== 0;
+        html += '<button type="button" class="day' + (avail ? " avail" : "") + '"' + (avail ? "" : " disabled") + ' data-d="' + d + '">' + d + "</button>";
+      }
+      days.innerHTML = html;
+      var ch = {};
+      days.addEventListener("click", function (e) {
+        var t = e.target.closest(".day.avail"); if (!t) return;
+        days.querySelectorAll(".sel").forEach(function (s) { s.classList.remove("sel"); }); t.classList.add("sel");
+        ch.date = new Date(y, m, +t.getAttribute("data-d"));
+        times.innerHTML = ["10:00 AM", "11:30 AM", "1:00 PM", "3:30 PM", "6:00 PM", "7:30 PM"].map(function (h) { return '<button type="button" class="time">' + h + "</button>"; }).join("");
+        times.parentNode.style.display = "block"; confirm.style.display = "none";
+      });
+      times.addEventListener("click", function (e) {
+        var t = e.target.closest(".time"); if (!t) return;
+        times.querySelectorAll(".sel").forEach(function (s) { s.classList.remove("sel"); }); t.classList.add("sel");
+        picked.textContent = ch.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + " at " + t.textContent + " ET";
+        confirm.style.display = "block";
+      });
+      confirm.querySelector("button").addEventListener("click", function () {
+        var o = {}; o[isPH ? "phBooking" : "booking"] = picked.textContent; save(o); send(isPH ? "booking:powerhour" : "booking", { slot: picked.textContent }); go(cal.getAttribute("data-next"));
+      });
+    }
+  }
+
+  /* ---------- workshop ---------- */
+  var W = C.workshop || {};
+  document.querySelectorAll("[data-ws-date]").forEach(function (el) { if (W.dateLabel) el.textContent = W.dateLabel; });
+  document.querySelectorAll("[data-ws-join]").forEach(function (a) { if (W.joinUrl) a.href = W.joinUrl; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Your join link arrives by text + email"; a.classList.add("btn-ghost"); } });
+  var cd = document.querySelector("[data-countdown]");
+  if (cd && W.startISO) {
+    var end = new Date(W.startISO).getTime();
+    (function tick() {
+      var s = Math.max(0, Math.floor((end - Date.now()) / 1000)), parts = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+      cd.querySelectorAll("b").forEach(function (b, k) { b.textContent = String(parts[k]).padStart(2, "0"); });
+      cd.hidden = false; if (s > 0) setTimeout(tick, 1000);
+    })();
+  }
+  document.querySelectorAll("[data-ics]").forEach(function (a) {
+    if (!W.startISO) { a.hidden = true; return; }
+    var st = new Date(W.startISO), en = new Date(st.getTime() + 75 * 60000);
+    function f(d) { return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
+    var ics = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:" + f(st) + "\nDTEND:" + f(en) + "\nSUMMARY:" + W.title + " with Coach Kelly G\nDESCRIPTION:" + (W.joinUrl || "Join link coming by text and email") + "\nEND:VEVENT\nEND:VCALENDAR";
+    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = "feel-like-yourself-again.ics";
+  });
+
+  /* ---------- stickiness: exit-intent saves ---------- */
+  var EXIT = {
+    reset: { img: "cover-reset.png", eyebrow: "Wait, Sis", title: "Before you go, take the <em>10-second</em> version", text: "Not ready for the full training? Grab my free 10-Second Reset guide: the exact pause I use before I say something I can't take back.", cta: "Send me the free Reset", href: "reset/?src=exit" },
+    call: { img: "kelly-portrait.jpg", eyebrow: "Quick question", title: "Did you grab your <em>Crown Check Call</em>?", text: "It's free, it's 30 minutes, and you'll leave with a plan for your hardest moments, whether we work together or not.", cta: "Book my free call", href: "apply.html?src=exit" },
+    toolkit: { img: "cover-reset.png", eyebrow: "Wait, Sis", title: "Start with something <em>free</em>", text: "Not ready for the toolkit today? Take my 10-Second Reset guide on me, and come back when you're ready.", cta: "Get the free Reset", href: "reset/?src=exit-shop" },
+    cart: { img: "cover-toolkit.png", eyebrow: "Your order is almost done", title: "Your toolkit is <em>waiting</em> for you", text: "You're one step away from symptom trackers, daily reset rituals and affirmation cards made for this exact season. Finish in under a minute.", cta: "Finish my order", href: "" }
+  };
+  var exitKey = document.body.getAttribute("data-exit");
+  if (exitKey === "call" && (lead.booking || lead.applied)) exitKey = null;
+  if (exitKey === "reset" && (lead.tags || []).indexOf("reset-optin") > -1) exitKey = lead.booking ? null : "call";
+  if (exitKey && EXIT[exitKey] && !sget("kg_exit")) {
+    var x = EXIT[exitKey];
+    var em = document.createElement("div");
+    em.className = "modal exit"; em.setAttribute("role", "dialog"); em.setAttribute("aria-modal", "true");
+    em.innerHTML = '<div class="form-card exit-card"><button type="button" class="modal-close" aria-label="Close">×</button><div class="exit-img"><img src="' + ROOT + "assets/img/" + x.img + '" alt=""></div><div><span class="eyebrow">' + x.eyebrow + '</span><h3>' + x.title + '</h3><p class="form-sub">' + x.text + '</p><a class="btn btn-block" href="' + (x.href ? ROOT + x.href : "#") + '">' + x.cta + ' →</a><button type="button" class="no-thanks modal-close-link">No thanks, maybe later</button></div></div>';
+    document.body.appendChild(em);
+    em.querySelector(".modal-close-link").addEventListener("click", function () { closeM(em); });
+    if (!x.href) em.querySelector(".btn").addEventListener("click", function (e) { e.preventDefault(); closeM(em); var f = document.querySelector("[data-checkout] input"); if (f) f.focus(); });
+    var armed = false; setTimeout(function () { armed = true; }, 6000);
+    function fire() { if (!armed || sget("kg_exit") || document.querySelector(".modal.open")) return; sset("kg_exit", "1"); openM(em); send("exit:" + exitKey); }
+    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY < 8) fire(); });
+    // mobile: a quick scroll back up after reading a while
+    var lastY = scrollY, lastT = Date.now(), deep = false;
+    window.addEventListener("scroll", function () {
+      var y = scrollY, t = Date.now();
+      if (y > innerHeight * 1.5) deep = true;
+      if (deep && innerWidth < 760 && lastY - y > 260 && t - lastT < 300) fire();
+      lastY = y; lastT = t;
+    }, { passive: true });
+  }
+
+  /* ---------- stickiness: "don't forget" nudges ---------- */
+  var noNudge = /^(apply|book|booked|checkout|upsell)$/.test(PAGE);
+  if (!noNudge && !sget("kg_nudge")) {
+    var n = null;
+    if (lead.applied && !lead.booking) n = { t: "You're one step away", m: "Your application is in. Pick a time for your Crown Check Call.", c: "Pick my time", h: "book.html" };
+    else if (lead.applyStarted && !lead.applied) n = { t: "Finish your application", m: "You're about 60 seconds from your free Crown Check Call.", c: "Finish now", h: "apply.html" };
+    else if (lead.cart && P[lead.cart] && !owns(lead.cart)) n = { t: "Still in your cart", m: P[lead.cart].name + " is waiting for you.", c: "Finish my order", h: "shop/checkout.html?p=" + lead.cart };
+    else if (lead.email && !lead.booking && document.body.hasAttribute("data-nudge-call")) n = { t: "Did you book your call yet?", m: "Your free 30-minute Crown Check Call with Kelly is still open.", c: "Book my call", h: "apply.html?src=nudge" };
+    if (n) {
+      var el = document.createElement("aside");
+      el.className = "nudge"; el.setAttribute("role", "status");
+      el.innerHTML = '<img src="' + ROOT + 'assets/img/kelly-portrait.jpg" alt=""><div><b>' + n.t + "</b><span>" + n.m + '</span><a href="' + ROOT + n.h + '">' + n.c + ' →</a></div><button type="button" aria-label="Dismiss">×</button>';
+      document.body.appendChild(el);
+      el.querySelector("button").addEventListener("click", function () { el.classList.remove("show"); sset("kg_nudge", "1"); });
+      el.querySelector("a").addEventListener("click", function () { send("nudge:click", { nudge: n.t }); });
+      setTimeout(function () { el.classList.add("show"); send("nudge:show", { nudge: n.t }); }, 5000);
+    }
+  }
+
+  /* ---------- scroll reveal ---------- */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: .1 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+
+  send("view");
+})();

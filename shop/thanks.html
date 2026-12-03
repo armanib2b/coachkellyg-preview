@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're In · Coach Kelly G</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo-plum.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .access{display:grid;gap:16px;margin-top:40px}
+  .access-item{display:grid;grid-template-columns:84px 1fr auto;gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+  .access-item img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+  .access-item h4{font-size:1.35rem;margin:0 0 4px}
+  .access-item p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+  @media (max-width:640px){.access-item{grid-template-columns:64px 1fr}.access-item img{width:64px;height:64px}.access-item .btn{grid-column:1/-1}}
+</style>
+<style>.pv-bar{display:flex;gap:8px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#0e050b;color:#d9cdd5;font:600 12px/1.3 Montserrat,system-ui,sans-serif;text-align:center;border-bottom:1px solid rgba(231,207,152,.18)}.pv-bar a{color:#e7cf98}.pv-bar .pv-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#c9a45c;color:#1f0b1b;border-radius:4px;padding:3px 7px}.pv-bar .pv-home{border:1px solid rgba(231,207,152,.4);border-radius:999px;padding:4px 11px;text-decoration:none}</style>
+</head>
+<body data-page="thanks">
+<div class="pv-bar"><span class="pv-tag">Funnel preview</span><span>Coach Kelly G's new funnel suite, designed by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span><a class="pv-home" href="../">All funnels</a></div>
+<header class="nav dark">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="../assets/img/mark-gold.png" alt=""><span><span class="script">Coach Kelly G</span><small>Mindful Midlife</small></span></a>
+    <span class="small" style="opacity:.7">Order complete</span>
+  </div>
+</header>
+
+<section class="hero bg-plum on-dark grain center" style="padding-bottom:70px">
+  <div class="narrow">
+    <div class="ornament">✦</div>
+    <span class="eyebrow">Welcome to the Collectiv</span>
+    <h1 data-first="You're in, {first}. Let's reset and rise.">You're in. Let's reset and rise.</h1>
+    <p class="lede">Your download links are on their way to your inbox right now. Here's everything you just got, plus your next step.</p>
+  </div>
+</section>
+
+<section class="section tight bg-cream">
+  <div class="container" style="max-width:900px">
+    <span class="eyebrow">Step 1 · Your downloads</span>
+    <h2>Your <em>order</em></h2>
+    <div class="access">
+      <div class="access-item" data-if="owns:toolkit"><img src="../assets/img/cover-toolkit.png" alt=""><div><h4>The Menopause Reset Toolkit</h4><p>Trackers, rituals and affirmation cards. Link sent to your email.</p></div><span class="save-tag">Sent to your inbox</span></div>
+      <div class="access-item" data-if="owns:toolkit"><img src="../assets/img/cover-reset.png" alt=""><div><h4>Bonus: The 10-Second Reset</h4><p>Pause · Process · Respond. Read this one first.</p></div><a class="btn btn-sm btn-plum" href="#" data-download="reset" target="_blank" rel="noopener">Download</a></div>
+      <div class="access-item" data-if="owns:cortisol"><img src="../assets/img/cover-cortisol.png" alt=""><div><h4>Sis, It's Your Cortisol</h4><p>Your real-talk mini guide to puffiness, stress belly and bloat.</p></div><span class="save-tag">Sent to your inbox</span></div>
+      <div class="access-item" data-if="owns:decks"><img src="../assets/img/deck-duo.png" alt=""><div><h4>The Deck Duo</h4><p>Thrive &amp; Conquer plus Mindfully F.L.Y. Print and keep them close.</p></div><span class="save-tag">Sent to your inbox</span></div>
+      <div class="access-item" data-if="owns:powerhour" style="border-color:var(--gold);background:#fffaf0"><img src="../assets/img/kelly-portrait.jpg" alt=""><div><h4>Your Menopause Power Hour</h4><p>Pick a time that works for you. I can't wait to meet you.</p></div><a class="btn btn-sm" href="../book.html?call=powerhour" data-ph-link>Pick my time →</a></div>
+    </div>
+    <p class="small muted" style="margin-top:18px">Don't see the email in 5 minutes? Check spam or promotions, then email <a href="mailto:kellyg@daughterruthbrand.com">kellyg@daughterruthbrand.com</a>.</p>
+  </div>
+</section>
+
+<!-- Step 2 varies by where she is in the journey -->
+<section class="section bg-plum on-dark grain" data-if="!booked !owns:powerhour">
+  <div class="container grid-2">
+    <div class="reveal">
+      <div class="arch-wrap" style="max-width:360px"><div class="arch"><img src="../assets/img/kelly-hat.jpg" alt="Coach Kelly G"></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Step 2 · Don't skip this one</span>
+      <h2>Did you grab your free <em>Crown Check Call?</em></h2>
+      <p class="lede">You've got the tools. Now let's talk about what they're telling you. In 30 minutes we'll name what's really going on and map out your first three moves.</p>
+      <ul class="checks">
+        <li>Free, one-on-one, by video</li>
+        <li>Bring your tracker and your real questions</li>
+        <li>No pressure. You'll leave with a plan either way.</li>
+      </ul>
+      <a class="btn" href="../apply.html?src=toolkit-thanks" data-if="!applied">Book my free call <span class="arrow">→</span></a>
+      <a class="btn" href="../book.html" data-if="applied">Pick my call time <span class="arrow">→</span></a>
+      <div class="friction" style="justify-content:flex-start">Limited spots each week</div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-blush center" data-if="booked">
+  <div class="narrow">
+    <span class="eyebrow">Step 2 · You're already booked</span>
+    <h2>See you on <em data-booking>your call</em></h2>
+    <p class="lede">Start your trackers today and bring what you notice. It'll make our time together twice as powerful.</p>
+  </div>
+</section>
+
+<section class="section tight center" data-if="!owns:cortisol">
+  <div class="narrow">
+    <span class="eyebrow">Want a little extra support?</span>
+    <h3>Add the Cortisol mini guide for <em>$7</em></h3>
+    <p class="muted">For the puffy face, the stress belly and the bloat that won't quit. Real talk, no detox teas.</p>
+    <a class="btn btn-plum" href="checkout.html?p=cortisol&amp;next=thanks.html">Grab the mini guide →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <img src="../assets/img/logo-gold.png" alt="The Menopause Collectiv">
+    <span class="script">Coach Kelly G</span>
+    <div>Where Menopause, Mindset &amp; Leadership Meet</div>
+    <nav><a href="../legal.html#privacy">Privacy</a><a href="../legal.html#terms">Terms</a><a href="../legal.html#disclaimer">Disclaimer</a></nav>
+    <div>© <span data-year>2026</span> Coach Kelly G · The Menopause Collectiv</div>
+  </div>
+</footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/funnel.js"></script>
+</body>
+</html>
