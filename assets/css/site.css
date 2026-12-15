@@ -421,3 +421,19 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--gold-deep)}
 .footer nav.social a{border:1px solid rgba(231,207,152,.35);border-radius:999px;padding:8px 14px;font-weight:600;letter-spacing:.04em}
 .brand small{letter-spacing:.18em}
 @media (max-width:640px){.brand small{font-size:.5rem;letter-spacing:.12em}}
+
+/* ---------- Dec 15 updates (Kelly's edits) ---------- */
+.kicker-script{font-family:var(--script);font-size:clamp(2.4rem,4vw,3.2rem);line-height:1;color:var(--violet-soft);margin:0 0 4px}
+.consent-note{font-size:.7rem;line-height:1.5;color:var(--ink-soft);margin:-8px 0 16px 26px}
+.opt-tag{text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink-soft)}
+.ws-when{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;margin:26px auto 14px}
+.ws-when div{border:1px solid rgba(231,207,152,.3);border-radius:14px;padding:14px 10px;background:rgba(255,249,241,.05)}
+.ws-when small{display:block;font:600 .6rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px}
+.ws-when b{font:600 1.15rem/1.2 var(--serif);color:var(--cream)}
+.ws-join-note{max-width:560px;margin:0 auto;font-size:.9rem;color:rgba(255,249,241,.75)}
+.five-rs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:54px}
+.five-rs div{text-align:center;padding:26px 14px;border:1px solid rgba(231,207,152,.2);border-radius:18px;background:rgba(255,249,241,.04)}
+.five-rs b{display:block;font:500 2.4rem/1 var(--serif);font-style:italic;color:var(--gold-light);margin-bottom:8px}
+.five-rs h3{font-size:1.45rem;margin-bottom:6px}
+.five-rs p{font-size:.86rem;opacity:.8;margin:0}
+@media (max-width:960px){.five-rs{grid-template-columns:1fr 1fr}.ws-when{grid-template-columns:1fr}}

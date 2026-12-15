@@ -90,7 +90,7 @@
     <div class="who"><img src="assets/img/mark-gold.png" alt=""><span class="script" style="font-size:2.2rem;color:var(--violet-soft)">Coach Kelly G</span></div>
     <span class="eyebrow" style="margin:10px 0 0">Your custom funnel build</span>
     <h1>Progress &amp; <em>next steps</em></h1>
-    <div class="meta"><span>Prepared by ArmaniB2B.com</span><span>Updated <span id="updated">December 3, 2026 · after our walkthrough call</span></span><span>Workshop sign-up → Beta offer → Onboarding</span></div>
+    <div class="meta"><span>Prepared by ArmaniB2B.com</span><span>Updated <span id="updated">December 15, 2026 · after your copy edits</span></span><span>Workshop sign-up → Beta offer → Onboarding</span></div>
     <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><b id="pct">0%</b></div>
   </header>
 
@@ -143,58 +143,61 @@
 <script>
 /* ===== Update statuses here: "done" | "prog" | "next". The progress bar counts the paid-scope items. ===== */
 var FLOW = [
-  { t: "Register",        s: "done", d: "Workshop sign-up page" },
-  { t: "Confirm",         s: "done", d: "Confirmation page" },
+  { t: "Register",        s: "done", d: "Hello New Her workshop page" },
+  { t: "Confirm",         s: "done", d: "Date, time + how to join" },
   { t: "Remind",          s: "next", d: "Email + text reminders" },
-  { t: "Workshop",        s: "next", d: "Your live session" },
-  { t: "Beta invite",     s: "next", d: "Founder's price offer" },
+  { t: "Workshop",        s: "prog", d: "Thu, Jan 21 · 7 PM ET" },
+  { t: "Founders Circle", s: "next", d: "Beta invite at founder's rate" },
   { t: "Checkout",        s: "prog", d: "Secure payment" },
   { t: "Welcome",         s: "next", d: "Email + intake form" },
   { t: "Sessions",        s: "next", d: "Calendar invites" }
 ];
 var CHECK = [
   { group: "Workshop sign-up", items: [
-    { s: "done", t: "Registration page that looks like you", n: "Your colors, logo, photos and words. Collects name, email and mobile.", link: "workshop/" },
-    { s: "done", t: "Confirmation page", n: "Seat confirmed, add-to-calendar, Zoom link, and a nudge to book a call.", link: "workshop/thanks.html" },
-    { s: "done", t: "Text + email consent on every form", n: "So reminders can legally go out by text." },
+    { s: "done", t: "Registration page: Hello New Her: Feel Like Yourself Again", n: "Your new headline, description, host bio and 10-Second Reset wording are in.", link: "workshop/" },
+    { s: "done", t: "Confirmation page with date, time and how to join", n: "Thursday, January 21, 2027 at 7 PM ET. Replay promise removed.", link: "workshop/thanks.html" },
+    { s: "done", t: "Delivery separated from marketing consent", n: "Mobile is optional. Text reminders and email tips are now two separate, unchecked boxes." },
     { s: "next", t: "Confirmation and reminder emails + texts", n: "Right after sign-up, the day before, and an hour before." },
-    { s: "next", t: "Workshop date, time and Zoom link added", n: "Turns on the countdown timer and calendar file." }
+    { s: "prog", t: "Workshop video on the registration page", n: "Your CapCut link only opens in the CapCut app. Please export the video and send the file." },
+    { s: "next", t: "Zoom link added", n: "Goes on the confirmation page and in the reminders." }
   ]},
-  { group: "Beta offer", items: [
-    { s: "next", t: "Post-workshop invite into your beta at the founder's price", n: "Sales page plus the email and text that send it." },
-    { s: "prog", t: "Checkout", n: "Custom checkout is designed and built. Connecting it to your payment account is next.", link: "shop/checkout.html?p=toolkit" }
+  { group: "The Composed Woman's Founders Circle (beta)", items: [
+    { s: "next", t: "Post-workshop invitation at the founder's rate", n: "Name received. Waiting on the details: what's included, sessions, start date, spots and price." },
+    { s: "prog", t: "Checkout", n: "Custom checkout is built. Connecting it to your payment account is next.", link: "shop/checkout.html?p=toolkit" }
   ]},
   { group: "After they join", items: [
     { s: "next", t: "Welcome email", n: "Written in your voice for your approval." },
-    { s: "next", t: "Intake form", n: "We'll use the same step-by-step style as your call application.", link: "apply.html" },
+    { s: "next", t: "Intake form", n: "Same step-by-step style as your Crown Check application.", link: "apply.html" },
     { s: "next", t: "Calendar invites for your sessions", n: "Sent automatically once she joins." }
   ]},
-  { group: "Your automations", items: [
+  { group: "Your automations + domain", items: [
+    { s: "done", t: "Your funnel subdomains are connected", n: "reset., learn. and book.daughterruthbrand.com now point to your funnels." },
     { s: "next", t: "Emails come from you", n: "Sent from your own address and name." },
-    { s: "next", t: "Emails stop landing in junk", n: "Domain authentication (SPF, DKIM, DMARC) on your sending domain." },
-    { s: "prog", t: "Full test before launch", n: "Every page and form tested in preview. Final live test once payments and email are connected." }
+    { s: "next", t: "Emails stop landing in junk", n: "Domain authentication (SPF, DKIM, DMARC) on daughterruthbrand.com." },
+    { s: "prog", t: "Full test before launch", n: "Every page and form tested. Final live test once payments and email are connected." }
   ]},
-  { group: "Bonus: already built for you", bonus: true, items: [
-    { s: "done", t: "Workshop add-on offer", n: "$17 Reset Toolkit right after sign-up, with a $7 Cortisol guide if she says no.", link: "workshop/vip.html" },
-    { s: "done", t: "Free 10-Second Reset opt-in", n: "A list builder for your \"comment RESET\" posts.", link: "reset/" },
-    { s: "done", t: "Training video funnel + free Crown Check Call booking", n: "Application, calendar and confirmation pages.", link: "training/" },
-    { s: "done", t: "$17 Toolkit sales page with order bumps and upsells", n: "Cortisol guide, Deck Duo and Power Hour.", link: "shop/" },
-    { s: "done", t: "\"Did you book your call?\" reminders and exit offers", n: "So fewer women slip through the cracks." },
-    { s: "done", t: "Your YouTube and Instagram on every page", n: "Hello New Her + @thecoachkellyg in every footer." }
+  { group: "Your copy edits (from your Google Doc)", bonus: true, items: [
+    { s: "done", t: "Workshop: Hello New Her name, new description and host bio", link: "workshop/" },
+    { s: "done", t: "Free guide: Pause Before You Pop Off: 10-Second Reset, new description, \"I'm good with my free guide\"", link: "reset/" },
+    { s: "done", t: "Crown Check Call: 15-minute call, upfront description, \"Start my Crown Check application\"", link: "training/watch.html" },
+    { s: "done", t: "The Five Rs Method on the coaching pages; Pause, Process, Respond kept for the Reset", link: "training/watch.html" },
+    { s: "done", t: "Toolkit as a self-guided experience, new tracker and Cortisol wording", link: "shop/" },
+    { s: "done", t: "Power Hour: 60 minutes, $47 for toolkit owners ($59 on its own)", link: "shop/upgrade.html" },
+    { s: "done", t: "Footers show Coach Kelly G; YouTube labeled Hello New Her with Kels; testimonial boxes hidden" }
   ]}
 ];
 var NEEDS = [
-  { s: "next", t: "Your workshop video (VSL)", n: "Talk to the camera about what the workshop covers and who it's for (and who it's not for). Phone or your office mic is perfect. We edit it." },
-  { s: "next", t: "A 30–60 second one-on-one call video", n: "What women can expect on a call with you. Goes on the booking pages." },
-  { s: "next", t: "Your funnel domain or subdomain + access", n: "A new domain (about $12/year on Namecheap) or a subdomain of yours. Send us the login or DNS access." },
-  { s: "next", t: "Your copy edits", n: "Go through each funnel and note anything outdated or not in your words." },
-  { s: "next", t: "Pick your upsells", n: "Which products to offer where: Toolkit, Cortisol guide, Deck Duo, Power Hour, support products." },
-  { s: "next", t: "Confirm the name: 10-Second Reset", n: "Replacing \"Pause Before You Pop Off\" everywhere, if that's your final call." },
-  { s: "next", t: "Your beta offer details", n: "Name, what's included, number of sessions, start date, number of spots and the founder's price." },
-  { s: "next", t: "Workshop date, time and Zoom or Google Meet link" },
+  { s: "prog", t: "Your workshop video as a file", n: "The CapCut link only opens inside the CapCut app. In CapCut tap Export, then send the MP4 by Google Drive, WeTransfer or email." },
+  { s: "next", t: "Your 30–60 second one-on-one call video", n: "What women can expect on a call with you." },
+  { s: "next", t: "Your training video (VSL)", n: "For the book-a-call funnel, when it's ready." },
+  { s: "prog", t: "Founders Circle details", n: "Your Apple Note needs an Apple sign-in to open. Please paste the text into an email: what's included, sessions, start date, spots, founder's price." },
+  { s: "next", t: "Your Zoom link for January 21" },
   { s: "next", t: "Your email platform login and payment account", n: "So reminders come from you and checkout is connected. Stripe recommended." },
-  { s: "next", t: "Your calendar (Google Calendar)", n: "For beta sessions and one-on-one calls." },
-  { s: "next", t: "2–3 client testimonials or DM screenshots", n: "Real words only. They go in the purple boxes." }
+  { s: "next", t: "Your calendar (Google Calendar)", n: "For Crown Check Calls, Power Hours and beta sessions." },
+  { s: "next", t: "Confirm the Five Rs descriptions", n: "We added one short line under Recognize, Regulate, Reconnect, Reclaim and Respond. Edit them so they're in your words." },
+  { s: "next", t: "Real testimonials you have permission to use", n: "We'll turn the hidden testimonial sections back on." },
+  { s: "done", t: "Subdomains added in GoDaddy" },
+  { s: "done", t: "Copy edits and decisions (Google Doc)" }
 ];
 
 (function () {
@@ -212,7 +215,7 @@ var NEEDS = [
     if (i % 2 === 0) left += html; else right += html;
   });
   document.getElementById("checklist").innerHTML = "<div>" + left + "</div><div>" + right + "</div>";
-  document.getElementById("needs").innerHTML = NEEDS.map(function (n) { return li({ s: n.s, t: n.t, n: n.n }).replace('<span class="tag t-next">Next</span>', ""); }).join("");
+  document.getElementById("needs").innerHTML = NEEDS.map(function (n) { return li({ s: n.s, t: n.t, n: n.n }).replace('<span class="tag t-next">Next</span>', "").replace('<span class="tag t-done">Built</span>', '<span class="tag t-done">Received</span>').replace('<span class="tag t-prog">In progress</span>', '<span class="tag t-prog">Almost there</span>'); }).join("");
   var paid = [].concat.apply([], CHECK.filter(function (g) { return !g.bonus; }).map(function (g) { return g.items; }));
   var score = paid.reduce(function (a, it) { return a + (it.s === "done" ? 1 : it.s === "prog" ? 0.5 : 0); }, 0);
   var pct = Math.round(score / paid.length * 100);

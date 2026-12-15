@@ -40,15 +40,15 @@ window.KG_CONFIG = {
     toolkit: "",            // Menopause Reset Toolkit $17
     toolkit_cortisol: "",   // Toolkit + Cortisol mini guide (order bump) $24
     cortisol: "",           // Sis, It's Your Cortisol $7
-    powerhour: "",          // Menopause Power Hour $27
+    powerhour: "",          // Power Hour add-on for toolkit owners $47 (standalone price $59)
     decks: ""               // Deck Duo $12
   },
 
   // Workshop details for /workshop/
   workshop: {
-    title: "Feel Like Yourself Again",
-    dateLabel: "Thursday · 7:00 PM ET",   // e.g. "Wednesday, January 28 · 7:00 PM ET"
-    startISO: "",                          // e.g. "2027-01-28T19:00:00-05:00" (turns on the countdown + calendar file)
+    title: "Hello New Her: Feel Like Yourself Again",
+    dateLabel: "Thursday, January 21 · 7 PM ET",   // e.g. "Wednesday, January 28 · 7:00 PM ET"
+    startISO: "2027-01-21T19:00:00-05:00",                          // e.g. "2027-01-28T19:00:00-05:00" (turns on the countdown + calendar file)
     joinUrl: ""                            // Zoom link, revealed on the thank-you page
   },
 
@@ -64,8 +64,8 @@ window.KG_PRODUCTS = {
   toolkit:   { name: "The Menopause Reset Toolkit", short: "Reset Toolkit", price: 17, was: null, img: "cover-toolkit.png" },
   cortisol:  { name: "Sis, It's Your Cortisol", short: "Cortisol Mini Guide", price: 7, was: null, img: "cover-cortisol.png",
                bumpTitle: "Yes! Add the Cortisol mini guide for just $7",
-               bumpText: "Puffy face, stress belly, bloat that won't quit? This real-talk guide explains what cortisol is doing and the simple habits that calm it down. The perfect partner to your trackers." },
-  powerhour: { name: "Menopause Power Hour (1:1 with Kelly)", short: "Power Hour", price: 27, was: 47, img: "kelly-hat.jpg" },
+               bumpText: "A short guide to cortisol, everyday stress, and habits you can try when life feels like a lot." },
+  powerhour: { name: "The Power Hour: 60-Minute Personalized Empowerment Session", short: "Power Hour", price: 47, was: 59, img: "kelly-hat.jpg" },
   decks:     { name: "The Deck Duo: Thrive & Conquer + Mindfully F.L.Y.", short: "Deck Duo", price: 12, was: 18, img: "deck-duo.png",
                bumpTitle: "Add the Deck Duo for $12 (normally $18)",
                bumpText: "Both of my card decks: symptom breakdowns for the hard days, plus F.L.Y. (First Love Yourself) affirmations for your mirror, journal or bag." }

@@ -294,7 +294,7 @@
   /* ---------- workshop ---------- */
   var W = C.workshop || {};
   document.querySelectorAll("[data-ws-date]").forEach(function (el) { if (W.dateLabel) el.textContent = W.dateLabel; });
-  document.querySelectorAll("[data-ws-join]").forEach(function (a) { if (W.joinUrl) a.href = W.joinUrl; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Your join link arrives by text + email"; a.classList.add("btn-ghost"); } });
+  document.querySelectorAll("[data-ws-join]").forEach(function (a) { if (W.joinUrl) a.href = W.joinUrl; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Your join link arrives by email"; a.classList.add("btn-ghost"); } });
   var cd = document.querySelector("[data-countdown]");
   if (cd && W.startISO) {
     var end = new Date(W.startISO).getTime();
@@ -309,7 +309,7 @@
     var st = new Date(W.startISO), en = new Date(st.getTime() + 75 * 60000);
     function f(d) { return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
     var ics = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:" + f(st) + "\nDTEND:" + f(en) + "\nSUMMARY:" + W.title + " with Coach Kelly G\nDESCRIPTION:" + (W.joinUrl || "Join link coming by text and email") + "\nEND:VEVENT\nEND:VCALENDAR";
-    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = "feel-like-yourself-again.ics";
+    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = "hello-new-her-workshop.ics";
   });
 
   /* ---------- stickiness: exit-intent saves ---------- */
