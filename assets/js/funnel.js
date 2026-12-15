@@ -109,6 +109,21 @@
   document.querySelectorAll("[data-video]").forEach(function (box) {
     var url = (C.video || {})[box.getAttribute("data-video")];
     if (url) box.innerHTML = '<iframe src="' + url + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video from Coach Kelly G"></iframe>';
+    else if (!document.querySelector(".pv-bar")) {
+      // live site, video not delivered yet: never show an empty "video plays here" box to visitors
+      var step = box.closest(".num-card");
+      if (step) {
+        // a "watch this video" step with no video yet: drop the step and renumber the rest
+        var list = step.parentNode; step.remove();
+        var cards = list.querySelectorAll(".num-card"), words = ["", "One", "Two", "Three", "Four", "Five"];
+        cards.forEach(function (c, i) { var n = c.querySelector(".num"); if (n) n.textContent = (i < 9 ? "0" : "") + (i + 1); });
+        var w = document.querySelector("[data-steps-word]"); if (w && words[cards.length]) w.textContent = words[cards.length];
+        return;
+      }
+      var keep = box.getAttribute("data-video") === "vsl" ? ".vnote,.play" : ".vnote,.play,.vcopy";
+      box.querySelectorAll(keep).forEach(function (x) { x.remove(); });
+      box.classList.add("still");
+    }
   });
   document.querySelectorAll("[data-download]").forEach(function (a) {
     var url = (C.downloads || {})[a.getAttribute("data-download")]; if (url) a.href = url;
@@ -358,7 +373,7 @@
     var n = null;
     if (lead.applied && !lead.booking) n = { t: "You're one step away", m: "Your application is in. Pick a time for your Crown Check Call.", c: "Pick my time", h: "book.html" };
     else if (lead.applyStarted && !lead.applied) n = { t: "Finish your application", m: "You're about 60 seconds from your free Crown Check Call.", c: "Finish now", h: "apply.html" };
-    else if (lead.cart && P[lead.cart] && !owns(lead.cart)) n = { t: "Still in your cart", m: P[lead.cart].name + " is waiting for you.", c: "Finish my order", h: "shop/checkout.html?p=" + lead.cart };
+    else if (lead.cart && P[lead.cart] && !owns(lead.cart)) n = { t: "Still in your cart", m: P[lead.cart].name + " is waiting for you.", c: "Finish my order", h: lead.cart === "circle" ? "circle/join.html" : "shop/checkout.html?p=" + lead.cart };
     else if (lead.email && !lead.booking && document.body.hasAttribute("data-nudge-call")) n = { t: "Did you book your call yet?", m: "Your free 15-minute Crown Check Call with Kelly is still open.", c: "Start my application", h: "apply.html?src=nudge" };
     if (n) {
       var el = document.createElement("aside");
@@ -367,8 +382,39 @@
       document.body.appendChild(el);
       el.querySelector("button").addEventListener("click", function () { el.classList.remove("show"); sset("kg_nudge", "1"); });
       el.querySelector("a").addEventListener("click", function () { send("nudge:click", { nudge: n.t }); });
-      setTimeout(function () { el.classList.add("show"); send("nudge:show", { nudge: n.t }); }, 5000);
+      var nudgeOff = false;
+      function formInView() {
+        if (innerWidth >= 760) return false;
+        return Array.prototype.some.call(document.querySelectorAll("form"), function (f) {
+          var r = f.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0;
+        });
+      }
+      function syncNudge() {
+        if (nudgeOff) return;
+        el.classList.toggle("show", !formInView() && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ""));
+      }
+      document.addEventListener("focusin", function (e) {
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { nudgeOff = true; el.classList.remove("show"); }
+      });
+      setTimeout(function () {
+        syncNudge(); if (el.classList.contains("show")) send("nudge:show", { nudge: n.t });
+        addEventListener("scroll", syncNudge, { passive: true });
+      }, 5000);
     }
+  }
+
+  /* ---------- mobile sticky button: step aside when its form is on screen or she's typing ---------- */
+  var mcta = document.querySelector(".mobile-cta");
+  if (mcta) {
+    var mHref = (mcta.querySelector("a") || {}).getAttribute ? mcta.querySelector("a").getAttribute("href") : "";
+    var mTarget = mHref && mHref.charAt(0) === "#" && mHref.length > 1 ? document.querySelector(mHref) : null;
+    var typing = false, targetSeen = false;
+    function syncCta() { mcta.classList.toggle("away", typing || targetSeen); }
+    if (mTarget && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { targetSeen = es[0].isIntersecting; syncCta(); }, { rootMargin: "0px 0px -20% 0px" }).observe(mTarget);
+    }
+    document.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { typing = true; syncCta(); } });
+    document.addEventListener("focusout", function () { setTimeout(function () { typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ""); syncCta(); }, 50); });
   }
 
   /* ---------- scroll reveal ---------- */

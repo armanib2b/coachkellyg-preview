@@ -437,3 +437,57 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--gold-deep)}
 .five-rs h3{font-size:1.45rem;margin-bottom:6px}
 .five-rs p{font-size:.86rem;opacity:.8;margin:0}
 @media (max-width:960px){.five-rs{grid-template-columns:1fr 1fr}.ws-when{grid-template-columns:1fr}}
+
+/* ---------- mobile polish (Dec 15) ---------- */
+.hero-grid.form-right{grid-template-columns:1fr 440px}
+.num-card{display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:start}
+@media (max-width:960px){.hero-grid.form-right{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .num-card{grid-template-columns:1fr;gap:6px}
+  .num-card .num{font-size:2.2rem}
+}
+.mobile-cta{transition:transform .35s ease,opacity .3s}
+.mobile-cta.away{transform:translateY(140%);opacity:0;pointer-events:none}
+@media (max-width:640px){
+  .hero{padding:40px 0 56px}
+  .hero .lede{font-size:1.1rem !important;line-height:1.6}
+  .form-card{padding:26px 20px}
+  .form-card::before{inset:6px}
+  .form-card h3{font-size:1.5rem}
+  .proof-row{gap:18px !important;justify-content:center}
+  .proof-row .mock{max-width:170px !important;margin:0 auto !important}
+  .proof-row .checks{max-width:none !important;width:100%}
+  .pill{font-size:.62rem;letter-spacing:.14em}
+}
+.nw{white-space:nowrap}
+@media (max-width:640px){
+  /* buttons: long labels stay on one line */
+  .btn{font-size:.76rem;letter-spacing:.08em;padding:17px 20px;gap:8px;text-align:center}
+  .btn-sm{font-size:.7rem}
+  /* header: logo + small label never crowd each other */
+  .brand small{white-space:nowrap}
+  .nav .small.muted{font-size:.74rem;white-space:nowrap}
+  .strip{font-size:.6rem;letter-spacing:.08em;padding:9px 12px}
+  /* section labels: shorter spacing so they don't break mid-phrase */
+  .eyebrow{letter-spacing:.14em;font-size:.68rem;gap:10px}
+  .eyebrow::before,.center .eyebrow::after{width:18px;flex:none}
+  /* checkout step pills fit on one row */
+  .steps-bar{gap:6px !important;letter-spacing:.06em !important;font-size:.6rem !important}
+  .steps-bar span{padding:8px 10px !important}
+  /* order bumps: checkbox + picture + title on top, description full width below */
+  .bump{padding:16px}
+  .bump label{display:grid;grid-template-columns:22px 52px 1fr;gap:10px 12px;align-items:center}
+  .bump label>span{display:contents}
+  .bump .bump-img{width:52px}
+  .bump .bump-title{margin:0;letter-spacing:.06em;font-size:.74rem}
+  .bump p{grid-column:1/-1}
+  /* room for the sticky button under the footer */
+  .footer{padding-bottom:110px}
+  h1{font-size:2.35rem}
+  h2{font-size:clamp(1.8rem,7.4vw,2.3rem)}
+}
+.video.still{cursor:default}.video.still .poster::after{opacity:.35}
+@media (max-width:640px){
+  .nav .container>span.small{display:none}
+  .brand small{margin-top:3px}
+}
