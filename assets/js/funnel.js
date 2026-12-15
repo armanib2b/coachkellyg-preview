@@ -320,7 +320,7 @@
   /* ---------- workshop ---------- */
   var W = C.workshop || {};
   document.querySelectorAll("[data-ws-date]").forEach(function (el) { if (W.dateLabel) el.textContent = W.dateLabel; });
-  document.querySelectorAll("[data-ws-join]").forEach(function (a) { if (W.joinUrl) a.href = W.joinUrl; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Your join link arrives by email"; a.classList.add("btn-ghost"); } });
+  document.querySelectorAll("[data-ws-join]").forEach(function (a) { if (W.joinUrl) a.href = W.joinUrl; else a.hidden = true; });  // no Zoom link yet: the note above already says it arrives by email
   var cd = document.querySelector("[data-countdown]");
   if (cd && W.startISO) {
     var end = new Date(W.startISO).getTime();
