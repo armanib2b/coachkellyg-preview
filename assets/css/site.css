@@ -591,3 +591,15 @@ p,li,.lede,blockquote,.friction,.consent-note{text-wrap:pretty}
   .ws-act .countdown b{font-size:1.9rem}
   .ws-act .cta-row{margin-top:18px}
 }
+/* training (VSL) page: headline -> video -> one line -> button */
+.vsl-video{margin:6px auto 0}
+.vsl-after{max-width:600px;margin:26px auto 0 !important}
+@media (max-width:640px){
+  .vsl-hero h1{font-size:1.95rem}
+}
+@media (max-width:640px){
+  .vsl-hero{padding-top:24px !important}
+  .vsl-hero .pill{margin-bottom:12px}
+  .vsl-hero h1{font-size:1.8rem;margin-bottom:16px}
+  .vsl-hero .video.vertical{max-width:min(290px,calc((100svh - 360px) * .5625))}
+}

@@ -319,6 +319,13 @@
   var isPH = qs.get("call") === "powerhour";
   if (isPH) document.querySelectorAll("[data-call-title]").forEach(function (el) { el.textContent = el.getAttribute("data-call-title"); });
   if (isPH) {
+    // the Crown Check hello video isn't for Power Hour bookings: drop that step and renumber
+    document.querySelectorAll("[data-hide-ph]").forEach(function (el) {
+      var list = el.parentNode; el.remove();
+      var cards = list.querySelectorAll(".num-card"), words = ["", "One", "Two", "Three", "Four", "Five"];
+      cards.forEach(function (c, i) { var n = c.querySelector(".num"); if (n) n.textContent = "0" + (i + 1); });
+      var w = document.querySelector("[data-steps-word]"); if (w && words[cards.length]) w.textContent = words[cards.length];
+    });
     document.querySelectorAll("[data-ph]").forEach(function (el) { el.textContent = el.getAttribute("data-ph").replace("{first}", lead.first || "Sis"); });
     document.title = document.title.replace("Crown Check Call", "The Power Hour");
   }
@@ -471,7 +478,8 @@
     function syncCta() { mcta.classList.toggle("away", typing || targetSeen); }
     // the sticky button steps aside while its form is on screen, or (pages whose button opens a pop-up)
     // while the top section with its own button and video is still in view
-    var mWatch = mTarget || (mcta.querySelector("[data-open]") && document.querySelector(".hero"));
+    var heroWithVideo = document.querySelector(".hero .video") && document.querySelector(".hero");
+    var mWatch = mTarget || ((mcta.querySelector("[data-open]") || heroWithVideo) && document.querySelector(".hero"));
     if (mWatch && "IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { targetSeen = es[0].isIntersecting; syncCta(); },
         mTarget ? { rootMargin: "0px 0px -20% 0px" } : { threshold: 0.35 }).observe(mWatch);
