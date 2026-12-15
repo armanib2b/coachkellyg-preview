@@ -69,7 +69,9 @@
   }
   function validate(scope) {
     var ok = true;
-    scope.querySelectorAll("[required]").forEach(function (f) {
+    // required fields, plus optional phone/email fields she filled in (they must still be real)
+    scope.querySelectorAll('[required], input[type="tel"], input[type="email"]').forEach(function (f) {
+      if (!f.required && !f.value.trim()) { (f.closest(".field") || f.parentNode).classList.remove("invalid"); return; }
       var good = check(f); (f.closest(".field") || f.closest(".consent") || f.parentNode).classList.toggle("invalid", !good);
       if (!good && ok) { f.focus(); ok = false; }
     });
@@ -268,7 +270,7 @@
   if (isPH) document.querySelectorAll("[data-call-title]").forEach(function (el) { el.textContent = el.getAttribute("data-call-title"); });
   if (isPH) {
     document.querySelectorAll("[data-ph]").forEach(function (el) { el.textContent = el.getAttribute("data-ph").replace("{first}", lead.first || "Sis"); });
-    document.title = document.title.replace("Crown Check Call", "Menopause Power Hour");
+    document.title = document.title.replace("Crown Check Call", "The Power Hour");
   }
   document.querySelectorAll("[data-ph-link]").forEach(function (a) { a.href = C.powerHourCalendarUrl || (ROOT + "book.html?call=powerhour"); });
   var cal = document.querySelector("[data-calendar]");
@@ -330,10 +332,17 @@
   }
   document.querySelectorAll("[data-ics]").forEach(function (a) {
     if (!W.startISO) { a.hidden = true; return; }
+    a.href = "hello-new-her.ics";   // real file, written by the build from config.js (opens Add to Calendar on phones)
+    a.addEventListener("click", function () { send("workshop:calendar", { kind: "ics" }); });
+  });
+  document.querySelectorAll("[data-gcal]").forEach(function (a) {
+    if (!W.startISO) { a.hidden = true; return; }
     var st = new Date(W.startISO), en = new Date(st.getTime() + 75 * 60000);
     function f(d) { return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
-    var ics = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:" + f(st) + "\nDTEND:" + f(en) + "\nSUMMARY:" + W.title + " with Coach Kelly G\nDESCRIPTION:" + (W.joinUrl || "Join link coming by text and email") + "\nEND:VEVENT\nEND:VCALENDAR";
-    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = "hello-new-her-workshop.ics";
+    a.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(W.title + " with Coach Kelly G") +
+      "&dates=" + f(st) + "/" + f(en) + "&details=" + encodeURIComponent(W.joinUrl ? "Join on Zoom: " + W.joinUrl : "Your Zoom link arrives by email the day before and again one hour before we start.") +
+      "&location=" + encodeURIComponent(W.joinUrl || "Live on Zoom");
+    a.addEventListener("click", function () { send("workshop:calendar", { kind: "google" }); });
   });
 
   /* ---------- stickiness: exit-intent saves ---------- */
