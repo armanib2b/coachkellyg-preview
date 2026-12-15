@@ -495,3 +495,14 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--gold-deep)}
   .video.still{aspect-ratio:1/1;max-width:300px;margin-inline:auto}
   .video.still .poster{background-position:center 30%}
 }
+
+/* ---------- workshop invitation video (vertical) ---------- */
+.ws-hero-grid{display:grid;grid-template-columns:1fr 360px;gap:clamp(30px,5vw,70px);align-items:center}
+.video.vertical{aspect-ratio:9/16;max-width:360px;margin-inline:auto;background:#000}
+.video.vertical video{object-fit:contain;background:#000}
+.video.vertical .poster{background-size:cover;background-position:center 25%}
+.video.vertical .poster::after{background:linear-gradient(0deg,rgba(22,8,18,.95) 12%,rgba(22,8,18,.2) 60%)}
+.video.vertical .vcopy{max-width:100%;justify-content:flex-end;padding-bottom:50px}
+.ws-video-cap{text-align:center;margin:12px 0 0;font-size:.82rem;color:rgba(255,249,241,.7)}
+@media (max-width:960px){.ws-hero-grid{grid-template-columns:1fr}.ws-video-wrap{margin-top:10px}}
+@media (max-width:640px){.video.vertical{max-width:300px}}

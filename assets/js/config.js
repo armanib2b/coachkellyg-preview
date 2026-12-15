@@ -19,7 +19,8 @@ window.KG_CONFIG = {
     vsl: "",        // the main VSL on /training/watch.html
     welcome: "",    // short hello on /reset/welcome.html
     upsell: "",     // 60-second Power Hour pitch on /shop/upgrade.html
-    booked: ""      // "how to prep for our call" on /booked.html
+    booked: "",     // "how to prep for our call" on /booked.html
+    workshop: "../assets/video/hello-new-her-invite.mp4"   // Kelly's Hello New Her invitation on /workshop/ (edited Dec 15)
   },
 
   // Where the free downloads live (PDF links). Defaults point at her current Stan Store pages.

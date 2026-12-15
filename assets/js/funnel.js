@@ -110,7 +110,17 @@
   /* ---------- videos + downloads ---------- */
   document.querySelectorAll("[data-video]").forEach(function (box) {
     var url = (C.video || {})[box.getAttribute("data-video")];
-    if (url) box.innerHTML = '<iframe src="' + url + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video from Coach Kelly G"></iframe>';
+    if (url && /\.(mp4|webm|mov)(\?|$)/i.test(url)) {
+      var poster = box.getAttribute("data-poster");
+      box.innerHTML = '<video controls playsinline preload="metadata"' + (poster ? ' poster="' + poster + '"' : "") + ' src="' + url + '" title="Video from Coach Kelly G"></video>';
+      var v = box.querySelector("video"), name = box.getAttribute("data-video"), sent = {};
+      v.addEventListener("play", function () { if (!sent.play) { sent.play = 1; send("video:play", { video: name }); } });
+      v.addEventListener("timeupdate", function () {
+        var pct = v.duration ? Math.floor(v.currentTime / v.duration * 4) * 25 : 0;
+        if (pct && !sent[pct]) { sent[pct] = 1; send("video:progress", { video: name, percent: pct }); }
+      });
+    }
+    else if (url) box.innerHTML = '<iframe src="' + url + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video from Coach Kelly G"></iframe>';
     else if (!document.querySelector(".pv-bar")) {
       // live site, video not delivered yet: never show an empty "video plays here" box to visitors
       var step = box.closest(".num-card");
