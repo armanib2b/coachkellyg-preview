@@ -26,14 +26,14 @@
   </div>
 </header>
 
-<main class="section tight" data-checkout="toolkit" data-bumps="cortisol,decks">
+<main class="section tight" data-checkout="toolkit" data-bumps="cortisol,decks,powerhour">
   <div class="container">
-    <div class="steps-bar"><span class="on">1 · Your order</span><span>2 · Upgrade</span><span>3 · Access</span></div>
+    <div class="steps-bar" data-steps><span class="on">1 · Your order</span><span>2 · Upgrade</span><span>3 · Access</span></div>
     <div class="checkout-grid">
       <form class="form-card" data-next="upgrade.html">
         <span class="eyebrow">Complete your order</span>
         <h2 style="font-size:2.2rem"><span data-prod-name>The Menopause Reset Toolkit</span></h2>
-        <p class="form-sub">Your download link arrives by email the moment you check out.</p>
+        <p class="form-sub" data-checkout-note>Your download link arrives by email the moment you check out.</p>
         <div class="row-2">
           <div class="field"><label>First name</label><input name="first" autocomplete="given-name" required><div class="err">Required</div></div>
           <div class="field"><label>Last name</label><input name="last" autocomplete="family-name"></div>
@@ -58,7 +58,7 @@
         <div data-lines></div>
         <hr class="rule" style="margin:22px 0">
         <p class="eyebrow" style="margin-bottom:12px">What you get</p>
-        <ul class="checks small">
+        <ul class="checks small" data-includes>
           <li>Instant digital download</li>
           <li>Print it or fill it in on your tablet</li>
           <li>Free bonus: the 10-Second Reset guide</li>

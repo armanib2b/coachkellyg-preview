@@ -112,5 +112,15 @@
 
 <script src="../assets/js/config.js"></script>
 <script src="../assets/js/funnel.js"></script>
+<script>
+/* Already added the Power Hour at checkout ($64 together)? Skip straight to the Deck Duo offer, or to the downloads. */
+(function () {
+  var l = window.KG_API ? KG_API.load() : {}, o = l.orders || [];
+  if (o.indexOf("powerhour") > -1) {
+    if (o.indexOf("decks") > -1) { location.replace("thanks.html"); return; }
+    document.getElementById("oto").hidden = true; document.getElementById("down").hidden = false;
+  }
+})();
+</script>
 </body>
 </html>

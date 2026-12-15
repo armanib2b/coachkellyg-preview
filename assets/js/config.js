@@ -40,7 +40,8 @@ window.KG_CONFIG = {
     toolkit: "",            // Menopause Reset Toolkit $17
     toolkit_cortisol: "",   // Toolkit + Cortisol mini guide (order bump) $24
     cortisol: "",           // Sis, It's Your Cortisol $7
-    powerhour: "",          // Power Hour add-on for toolkit owners $47 (standalone price $59)
+    powerhour: "",          // Power Hour as a toolkit add-on $47 (bump at checkout = $64 with the toolkit, or one-click after)
+    powerhour_solo: "",     // Power Hour on its own $59
     decks: "",              // Deck Duo $12
     circle: ""              // The Composed Woman Founders Circle $297 (founding price)
   },
@@ -72,7 +73,14 @@ window.KG_PRODUCTS = {
   cortisol:  { name: "Sis, It's Your Cortisol", short: "Cortisol Mini Guide", price: 7, was: null, img: "cover-cortisol.png",
                bumpTitle: "Yes! Add the Cortisol mini guide for just $7",
                bumpText: "A short guide to cortisol, everyday stress, and habits you can try when life feels like a lot." },
-  powerhour: { name: "The Power Hour: 60-Minute Personalized Empowerment Session", short: "Power Hour", price: 47, was: 59, img: "kelly-hat.jpg" },
+  powerhour: { name: "The Power Hour: 60-Minute Personalized Empowerment Session", short: "Power Hour", price: 47, was: 59, img: "kelly-portrait.jpg",
+               bumpRequires: "toolkit", noUpsellSteps: true, note: "Your toolkit owner price. You pick your time right after checkout.",
+               includes: ["60-minute one-on-one video session", "We personalize your toolkit together", "A personal plan you can use the same day"],
+               bumpTitle: "Add your Power Hour with Kelly for $47 (normally $59)",
+               bumpText: "You've invested in the tools. Now let's put them into action in a 60-minute one-on-one session where we personalize your toolkit. $64 total with your toolkit." },
+  powerhour_solo: { name: "The Power Hour: 60-Minute Personalized Empowerment Session", short: "Power Hour", price: 59, was: null, img: "kelly-portrait.jpg", grants: "powerhour",
+               noUpsellSteps: true, note: "One 60-minute private video session with Coach Kelly G. You pick your time right after checkout.",
+               includes: ["60-minute one-on-one video session", "Work through your unique challenges", "Mindfulness tools matched to what you're facing", "A personal plan you can use the same day"] },
   circle:    { name: "The Composed Woman\u2122 Founders Circle", short: "Founders Circle", price: 297, was: 597, img: "kelly-hat.jpg" },
   decks:     { name: "The Deck Duo: Thrive & Conquer + Mindfully F.L.Y.", short: "Deck Duo", price: 12, was: 18, img: "deck-duo.png",
                bumpTitle: "Add the Deck Duo for $12 (normally $18)",

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Emails &amp; Texts · For Your Approval · Coach Kelly G</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-plum.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:var(--cream)}
+  .wrap{width:min(900px,100% - 32px);margin:0 auto 70px}
+  .head{background:var(--plum-800);color:var(--cream);padding:40px clamp(22px,4vw,48px);border-radius:0 0 26px 26px;margin-bottom:34px}
+  .head h1{font-size:clamp(2rem,4vw,3rem);margin:8px 0 10px}
+  .group{margin:44px 0 16px}
+  .group h2{font-size:1.9rem;margin:0 0 4px}
+  .mail{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:18px;box-shadow:var(--shadow-soft)}
+  .when{display:inline-block;font:700 .62rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;background:var(--lavender);color:var(--plum-700);padding:7px 10px;border-radius:6px;margin-bottom:12px}
+  .subj{font:600 1.35rem/1.25 var(--serif);color:var(--plum-800);margin:0 0 4px}
+  .prev{font-size:.82rem;color:var(--ink-soft);margin:0 0 16px}
+  .body{white-space:pre-line;font-size:.95rem;line-height:1.7;border-top:1px dashed var(--line);padding-top:16px}
+  .sms{margin-top:16px;padding:14px 16px;border-radius:14px;background:#f1ebf8;font-size:.88rem;white-space:pre-line}
+  .sms b{display:block;font:700 .6rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin-bottom:6px}
+  .tok{background:#fff2d6;border-radius:4px;padding:0 4px;color:#8a6420;font-weight:600}
+  .note{background:var(--blush);border-radius:16px;padding:18px 20px;font-size:.9rem}
+  @media print{.mail{box-shadow:none;break-inside:avoid}.pv-bar{display:none!important}}
+</style>
+<style>.pv-bar{display:flex;gap:8px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#0e050b;color:#d9cdd5;font:600 12px/1.3 Montserrat,system-ui,sans-serif;text-align:center;border-bottom:1px solid rgba(231,207,152,.18)}.pv-bar a{color:#e7cf98}.pv-bar .pv-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#c9a45c;color:#1f0b1b;border-radius:4px;padding:3px 7px}.pv-bar .pv-home{border:1px solid rgba(231,207,152,.4);border-radius:999px;padding:4px 11px;text-decoration:none}</style>
+</head>
+<body data-page="emails">
+<div class="pv-bar"><span class="pv-tag">Funnel preview</span><span>Coach Kelly G's new funnel suite, designed by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span><a class="pv-home" href="./">All funnels</a></div>
+<header class="head on-dark grain">
+  <div class="wrap" style="margin:0 auto">
+    <span class="eyebrow">For your approval</span>
+    <h1>Your emails &amp; <em>texts</em></h1>
+    <p style="opacity:.85;margin:0">Written in your voice. Read them through, then send back any changes. Once approved, they go into your email platform exactly as written. <span class="tok">Gold words</span> fill in automatically.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note"><b>Workshop:</b> Hello New Her: Feel Like Yourself Again · Thursday, January 21, 2027 · 7:00 PM ET · Zoom. Texts only go to women who checked the text box.</div>
+
+  <div id="mails"></div>
+
+  <p class="center" style="margin-top:40px"><a class="btn btn-ghost" href="roadmap.html" style="color:var(--plum-800)">Back to your progress checklist</a> &nbsp; <button class="btn btn-sm" type="button" onclick="window.print()">Save as PDF</button></p>
+</main>
+
+<script>
+var T = function (s) { return s.replace(/\{([a-z_ ]+)\}/g, '<span class="tok">$1</span>'); };
+var GROUPS = [
+ { title: "Workshop: sign-up and reminders", sub: "Hello New Her: Feel Like Yourself Again", mails: [
+  { when: "Right after sign-up", subj: "You're in! Hello New Her: Feel Like Yourself Again", prev: "Thursday, January 21 at 7 PM ET. Here's how to join.",
+    body: "Hey {first name},\n\nYour seat is saved for Hello New Her: Feel Like Yourself Again.\n\nThursday, January 21, 2027\n7:00 PM ET, live on Zoom\nJoin link: {zoom link}\nAdd it to your calendar: {calendar link}\n\nIf you've been thinking, \"I don't feel like myself lately,\" this hour is for you. We'll talk about what may be changing, and we'll practice what to do when you feel yourself about to snap.\n\nBefore we meet, grab my free Pause Before You Pop Off: 10-Second Reset. It's the tool we'll practice together: {reset link}\n\nSee you there,\nCoach Kelly G",
+    sms: "You're in, {first name}! Hello New Her: Feel Like Yourself Again is Thu, Jan 21 at 7 PM ET on Zoom. Join: {zoom link}. Reply STOP to opt out." },
+  { when: "2 days before · Tue, Jan 19", subj: "Two days until Hello New Her", prev: "Bring one question with you.",
+    body: "Hey {first name},\n\nIn two days we'll be together for Hello New Her: Feel Like Yourself Again.\n\nThursday, January 21 at 7:00 PM ET\nJoin link: {zoom link}\n\nOne thing to do before then: think of the last moment you felt yourself about to snap. Where were you? What happened right before? Bring that moment with you. We'll use it when we practice the 10-Second Reset.\n\nTalk soon,\nCoach Kelly G" },
+  { when: "Morning of · Thu, Jan 21, 9 AM", subj: "Tonight at 7 PM ET: Hello New Her", prev: "Your join link is inside.",
+    body: "Hey {first name},\n\nToday's the day. Hello New Her: Feel Like Yourself Again starts tonight at 7:00 PM ET.\n\nJoin link: {zoom link}\n\nFind a quiet spot, grab something to drink, and come as you are. You don't need to have it all figured out. That's what tonight is for.\n\nSee you tonight,\nCoach Kelly G",
+    sms: "Tonight at 7 PM ET: Hello New Her: Feel Like Yourself Again. Join: {zoom link}" },
+  { when: "1 hour before · Thu, Jan 21, 6 PM", subj: "We start in one hour", prev: "Here's your link.",
+    body: "Hey {first name},\n\nWe start in one hour, at 7:00 PM ET.\n\nJoin link: {zoom link}\n\nClick a few minutes early so you're settled in when we begin.\n\nCoach Kelly G",
+    sms: "We start in 1 hour, {first name}! 7 PM ET. Join: {zoom link}" },
+  { when: "At start time · Thu, Jan 21, 7 PM", subj: "(Text only)", prev: "",
+    body: "",
+    sms: "We're live! Hello New Her: Feel Like Yourself Again. Join now: {zoom link}" }
+ ]},
+ { title: "After the workshop: your Founders Circle invitation", sub: "The Composed Woman™ Founders Circle · $297 founding price", mails: [
+  { when: "Morning after · Fri, Jan 22", subj: "Your invitation: The Composed Woman™ Founders Circle", prev: "Five weeks. Six to eight women. Founding member price.",
+    body: "Hey {first name},\n\nThank you for showing up last night. Seriously.\n\nIf something we talked about landed for you, if you're tired of snapping, feeling overwhelmed, second-guessing yourself and wondering where the woman you used to be went, I want to personally invite you into The Composed Woman™ Founders Circle.\n\nIt's a five-week, God-led emotional confidence and self-leadership coaching experience, built on my Five Rs Framework: Recognize, Regulate, Reconnect, Reclaim and Respond.\n\nWhat's included:\nOne live 75-minute group coaching session each week for five weeks\nA small group of 6 to 8 founding members\nOne real-life assignment each week and a midweek check-in\nTools released weekly, plus a private group\nYour Composure Assessment before and after\nA 30-day group reunion\n\nThe founding member price is $297. The future price will be $597 to $797.\n\nSee everything here: {founders circle link}\n\nBecause becoming a composed woman isn't about controlling everything around you. It's about learning how to lead yourself through whatever is happening around you and within you.\n\nCoach Kelly G",
+    sms: "{first name}, thank you for last night! Your invitation to The Composed Woman Founders Circle is in your email: {founders circle link}" },
+  { when: "2 days later · Sun, Jan 24", subj: "What the five weeks look like", prev: "One R each week, practiced in real life.",
+    body: "Hey {first name},\n\nHere's what the Founders Circle looks like, week by week:\n\nWeek 1, Recognize: from confusion to awareness\nWeek 2, Regulate: from reactivity to steadiness (pause before you pop off)\nWeek 3, Reconnect: from disconnection to self-trust\nWeek 4, Reclaim: from self-doubt to personal power\nWeek 5, Respond: from impulse to intention\n\nEach session is 75 minutes: prayer and grounding, a Crown Check and weekly wins, a short lesson, then live coaching and real practice.\n\nThe goal isn't to become a woman who never gets angry, frustrated or anxious. It's to become a woman who knows what to do when she does.\n\nThe founding group is only 6 to 8 women: {founders circle link}\n\nCoach Kelly G" },
+  { when: "Last call · {enrollment close date}", subj: "Last call for the Founders Circle", prev: "Founding enrollment closes tonight.",
+    body: "Hey {first name},\n\nThis is my last note about the Founders Circle. Founding enrollment closes tonight.\n\nIf you've been on the fence, ask yourself one question: who do you want to be the next time life gets loud?\n\nIf you're ready to find out, I'd be honored to walk with you: {founders circle link}\n\nAnd if now isn't your time, that's okay. You're always welcome in my free resources, and I'll be cheering you on either way.\n\nCoach Kelly G",
+    sms: "Last call, {first name}: Founders Circle enrollment closes tonight. {founders circle link}" }
+ ]},
+ { title: "After she joins the Founders Circle", sub: "Welcome email and session calendar invites", mails: [
+  { when: "Right after purchase", subj: "Welcome to the Founders Circle, {first name}!", prev: "Three things to do this week.",
+    body: "Hey {first name},\n\nWelcome to The Composed Woman™ Founders Circle. You said yes to yourself, and I'm so glad you did.\n\nThree things to do this week:\n\n1. Take your Composure Assessment. It takes about five minutes, and you'll take it again at the end so you can see how far you've come: {welcome page link}\n\n2. Save your session times. We meet live on Zoom for 75 minutes, once a week, for five weeks, starting {start date}. Your calendar invites are on their way.\n\n3. Join our private group: {group link}\n\nWhat's shared in our group stays in our group. Nothing personal is ever used without your permission.\n\nI can't wait to begin.\n\nCoach Kelly G",
+    sms: "Welcome to the Founders Circle, {first name}! Your welcome email has your next steps." },
+  { when: "Calendar invite · each week", subj: "The Composed Woman™ Founders Circle · Week {week number}: {the R}", prev: "",
+    body: "Title: The Composed Woman™ Founders Circle · Week {week number}: {the R}\nWhen: {session date} · {session time} ET · 75 minutes\nWhere: {zoom link}\n\nDescription:\nThis week: {the R}, {from / to line}.\nBring your weekly assignment and one real-life moment you want to work through.\nCome a few minutes early so we can start with prayer and grounding." }
+ ]},
+ { title: "Crown Check Call", sub: "Free 15-minute clarity and discovery call", mails: [
+  { when: "Right after booking", subj: "Your Crown Check Call is booked", prev: "{call date and time}",
+    body: "Hey {first name},\n\nYour free 15-minute Crown Check Call is booked for {call date and time} ET.\n\nVideo link: {call link}\n\nOn our call, we'll check in on where you are, what's weighing on you, and what your next step toward growth could look like. If coaching feels like a fit, I'll explain what working together could look like, and you can decide from there.\n\nIf you've tracked for a few days, bring what you noticed.\n\nTalk soon,\nCoach Kelly G",
+    sms: "Your Crown Check Call with Coach Kelly G is booked for {call date and time} ET. Link: {call link}" },
+  { when: "1 day before", subj: "See you tomorrow", prev: "Your Crown Check Call is tomorrow.",
+    body: "Hey {first name},\n\nJust a reminder that our Crown Check Call is tomorrow at {call time} ET.\n\nVideo link: {call link}\n\nIf something comes up, please reply at least 24 hours ahead so another woman can have the spot.\n\nCoach Kelly G",
+    sms: "Reminder: your Crown Check Call is in 1 hour. Link: {call link}" }
+ ]}
+];
+document.getElementById("mails").innerHTML = GROUPS.map(function (g) {
+  return '<section class="group"><span class="eyebrow">' + g.sub + '</span><h2>' + g.title + '</h2></section>' + g.mails.map(function (m) {
+    return '<article class="mail"><span class="when">' + T(m.when) + '</span>' +
+      (m.subj.indexOf("Text only") < 0 ? '<p class="subj">' + T(m.subj) + '</p>' + (m.prev ? '<p class="prev">Preview: ' + T(m.prev) + '</p>' : '') : '<p class="subj">Text message</p>') +
+      (m.body ? '<div class="body">' + T(m.body) + '</div>' : '') +
+      (m.sms ? '<div class="sms"><b>Text message</b>' + T(m.sms) + '</div>' : '') + '</article>';
+  }).join("");
+}).join("");
+</script>
+</body>
+</html>

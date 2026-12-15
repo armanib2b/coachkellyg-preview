@@ -18,7 +18,7 @@
   var lead = load();
   if (qs.get("src") && !lead.firstSource) save({ firstSource: qs.get("src") });
   function owns(key) { return (lead.orders || []).indexOf(key) > -1; }
-  function addOrder(keys) { var o = (load().orders || []).slice(); [].concat(keys).forEach(function (k) { if (k && o.indexOf(k) < 0) o.push(k); }); save({ orders: o }); }
+  function addOrder(keys) { var o = (load().orders || []).slice(); [].concat(keys).forEach(function (k) { [k, k && P[k] && P[k].grants].forEach(function (g) { if (g && o.indexOf(g) < 0) o.push(g); }); }); save({ orders: o }); }
 
   function send(event, data) {
     var payload = Object.assign({ event: event, page: location.pathname, at: new Date().toISOString() }, load(), data || {});
@@ -144,8 +144,10 @@
   var co = document.querySelector("[data-checkout]");
   if (co) {
     var key = P[qs.get("p")] ? qs.get("p") : co.getAttribute("data-checkout");
+    // the $47 Power Hour price is for toolkit owners; everyone else gets the $59 standalone session
+    if (key === "powerhour" && !owns("toolkit")) key = "powerhour_solo";
     var prod = P[key];
-    var bumpKeys = (co.getAttribute("data-bumps") || "").split(",").filter(function (k) { return P[k] && k !== key && !owns(k); });
+    var bumpKeys = (co.getAttribute("data-bumps") || "").split(",").filter(function (k) { var req = P[k] && P[k].bumpRequires; return P[k] && k !== key && !owns(k) && (!req || req === key || owns(req)); });
     co.querySelectorAll("[data-prod-name]").forEach(function (el) { el.textContent = prod.name; });
     co.querySelectorAll("[data-prod-price]").forEach(function (el) { el.textContent = money(prod.price); });
     co.querySelectorAll("[data-prod-img]").forEach(function (el) { el.src = ROOT + "assets/img/" + prod.img; });
@@ -163,6 +165,13 @@
       co.querySelector("[data-lines]").innerHTML = rows;
       co.querySelectorAll("[data-total]").forEach(function (el) { el.textContent = money(t); });
     }
+    // product-specific details on the shared checkout page
+    if (prod.note) co.querySelectorAll("[data-checkout-note]").forEach(function (el) { el.textContent = prod.note; });
+    if (prod.includes) co.querySelectorAll("[data-includes]").forEach(function (el) { el.innerHTML = prod.includes.map(function (i) { return "<li>" + i + "</li>"; }).join(""); });
+    if (prod.noUpsellSteps) co.querySelectorAll("[data-steps]").forEach(function (el) { el.hidden = true; });
+    // ?add=<bump> arrives with that add-on already ticked (e.g. Power Hour + Toolkit for $64)
+    var pre = qs.get("add");
+    if (pre) bumpWrap.querySelectorAll("input").forEach(function (i) { if (i.value === pre) { i.checked = true; i.closest(".bump").classList.add("on"); } });
     bumpWrap.addEventListener("change", function (e) { e.target.closest(".bump").classList.toggle("on", e.target.checked); total(); send((e.target.checked ? "bump:add:" : "bump:remove:") + e.target.value); });
     total();
     save({ cart: key }); send("checkout:view", { product: key });
