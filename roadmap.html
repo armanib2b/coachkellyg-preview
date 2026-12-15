@@ -147,9 +147,9 @@ var FLOW = [
   { t: "Confirm",         s: "done", d: "Date, time + how to join" },
   { t: "Remind",          s: "next", d: "Email + text reminders" },
   { t: "Workshop",        s: "prog", d: "Thu, Jan 21 · 7 PM ET" },
-  { t: "Founders Circle", s: "next", d: "Beta invite at founder's rate" },
+  { t: "Founders Circle", s: "done", d: "$297 founding invite" },
   { t: "Checkout",        s: "prog", d: "Secure payment" },
-  { t: "Welcome",         s: "next", d: "Email + intake form" },
+  { t: "Welcome",         s: "prog", d: "Welcome page + assessment" },
   { t: "Sessions",        s: "next", d: "Calendar invites" }
 ];
 var CHECK = [
@@ -162,12 +162,14 @@ var CHECK = [
     { s: "next", t: "Zoom link added", n: "Goes on the confirmation page and in the reminders." }
   ]},
   { group: "The Composed Woman's Founders Circle (beta)", items: [
-    { s: "next", t: "Post-workshop invitation at the founder's rate", n: "Name received. Waiting on the details: what's included, sessions, start date, spots and price." },
+    { s: "done", t: "Founders Circle invitation page at the founder's rate", n: "The Composed Woman™: 5 weeks, 6–8 women, $297. Sent after the workshop.", link: "circle/" },
+    { s: "done", t: "Founders Circle checkout and welcome page with the Composure Assessment", link: "circle/welcome.html" },
+    { s: "next", t: "Founders Circle start date", n: "Goes on the invitation, checkout and welcome pages." },
     { s: "prog", t: "Checkout", n: "Custom checkout is built. Connecting it to your payment account is next.", link: "shop/checkout.html?p=toolkit" }
   ]},
   { group: "After they join", items: [
     { s: "next", t: "Welcome email", n: "Written in your voice for your approval." },
-    { s: "next", t: "Intake form", n: "Same step-by-step style as your Crown Check application.", link: "apply.html" },
+    { s: "done", t: "Intake: your Composure Assessment + one behavior to change", link: "circle/welcome.html" },
     { s: "next", t: "Calendar invites for your sessions", n: "Sent automatically once she joins." }
   ]},
   { group: "Your automations + domain", items: [
@@ -190,11 +192,12 @@ var NEEDS = [
   { s: "prog", t: "Your workshop video as a file", n: "The CapCut link only opens inside the CapCut app. In CapCut tap Export, then send the MP4 by Google Drive, WeTransfer or email." },
   { s: "next", t: "Your 30–60 second one-on-one call video", n: "What women can expect on a call with you." },
   { s: "next", t: "Your training video (VSL)", n: "For the book-a-call funnel, when it's ready." },
-  { s: "prog", t: "Founders Circle details", n: "Your Apple Note needs an Apple sign-in to open. Please paste the text into an email: what's included, sessions, start date, spots, founder's price." },
+  { s: "done", t: "Founders Circle details (your program notes)" },
+  { s: "next", t: "Founders Circle start date and private group link" },
   { s: "next", t: "Your Zoom link for January 21" },
   { s: "next", t: "Your email platform login and payment account", n: "So reminders come from you and checkout is connected. Stripe recommended." },
   { s: "next", t: "Your calendar (Google Calendar)", n: "For Crown Check Calls, Power Hours and beta sessions." },
-  { s: "next", t: "Confirm the Five Rs descriptions", n: "We added one short line under Recognize, Regulate, Reconnect, Reclaim and Respond. Edit them so they're in your words." },
+  
   { s: "next", t: "Real testimonials you have permission to use", n: "We'll turn the hidden testimonial sections back on." },
   { s: "done", t: "Subdomains added in GoDaddy" },
   { s: "done", t: "Copy edits and decisions (Google Doc)" }

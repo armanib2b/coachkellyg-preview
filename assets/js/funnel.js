@@ -368,5 +368,13 @@
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
 
+  /* ---------- Founders Circle ---------- */
+  var CC = C.circle || {};
+  document.querySelectorAll("[data-circle-start]").forEach(function (el) { if (CC.startLabel) el.textContent = CC.startLabel; });
+  document.querySelectorAll("[data-circle-group]").forEach(function (a) { if (CC.groupUrl) a.href = CC.groupUrl; else a.closest("[data-circle-group-wrap]") && (a.closest("[data-circle-group-wrap]").hidden = true); });
+
+  // small API for page-level scripts (assessment form)
+  window.KG_API = { send: send, save: save, load: load };
+
   send("view");
 })();

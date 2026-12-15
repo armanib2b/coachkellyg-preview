@@ -41,7 +41,8 @@ window.KG_CONFIG = {
     toolkit_cortisol: "",   // Toolkit + Cortisol mini guide (order bump) $24
     cortisol: "",           // Sis, It's Your Cortisol $7
     powerhour: "",          // Power Hour add-on for toolkit owners $47 (standalone price $59)
-    decks: ""               // Deck Duo $12
+    decks: "",              // Deck Duo $12
+    circle: ""              // The Composed Woman Founders Circle $297 (founding price)
   },
 
   // Workshop details for /workshop/
@@ -55,6 +56,12 @@ window.KG_CONFIG = {
   // Separate calendar for paid Power Hour clients (empty = built-in preview calendar)
   powerHourCalendarUrl: "",
 
+  // The Composed Woman(TM) Founders Circle (beta). Shown only through the post-workshop invitation.
+  circle: {
+    startLabel: "",          // e.g. "Begins Tuesday, February 9 · 7 PM ET" (empty = "Start date announced soon")
+    groupUrl: ""             // link to the private group, shown on the welcome page once set
+  },
+
   contactEmail: "kellyg@daughterruthbrand.com"
 };
 
@@ -66,6 +73,7 @@ window.KG_PRODUCTS = {
                bumpTitle: "Yes! Add the Cortisol mini guide for just $7",
                bumpText: "A short guide to cortisol, everyday stress, and habits you can try when life feels like a lot." },
   powerhour: { name: "The Power Hour: 60-Minute Personalized Empowerment Session", short: "Power Hour", price: 47, was: 59, img: "kelly-hat.jpg" },
+  circle:    { name: "The Composed Woman\u2122 Founders Circle", short: "Founders Circle", price: 297, was: 597, img: "kelly-hat.jpg" },
   decks:     { name: "The Deck Duo: Thrive & Conquer + Mindfully F.L.Y.", short: "Deck Duo", price: 12, was: 18, img: "deck-duo.png",
                bumpTitle: "Add the Deck Duo for $12 (normally $18)",
                bumpText: "Both of my card decks: symptom breakdowns for the hard days, plus F.L.Y. (First Love Yourself) affirmations for your mirror, journal or bag." }

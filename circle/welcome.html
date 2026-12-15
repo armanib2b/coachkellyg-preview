@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to the Founders Circle · Coach Kelly G</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo-plum.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .assess{background:var(--paper);border:1px solid rgba(201,164,92,.35);border-radius:24px;padding:clamp(24px,4vw,40px);box-shadow:var(--shadow-soft)}
+  .stmt{padding:18px 0;border-bottom:1px dashed var(--line)}
+  .stmt:last-of-type{border-bottom:0}
+  .stmt label{display:flex;justify-content:space-between;gap:16px;font-weight:600;color:var(--plum-800);margin-bottom:10px}
+  .stmt output{font:600 1.4rem/1 var(--serif);color:var(--gold-deep);min-width:48px;text-align:right}
+  .stmt input[type=range]{width:100%;accent-color:var(--plum-800)}
+  .scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-soft);margin-top:4px}
+  .total{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-radius:14px;background:var(--lavender);margin:18px 0;font-weight:600;color:var(--plum-800)}
+  .total b{font:600 1.8rem/1 var(--serif)}
+  .done-box{text-align:center;padding:30px}
+</style>
+<style>.pv-bar{display:flex;gap:8px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#0e050b;color:#d9cdd5;font:600 12px/1.3 Montserrat,system-ui,sans-serif;text-align:center;border-bottom:1px solid rgba(231,207,152,.18)}.pv-bar a{color:#e7cf98}.pv-bar .pv-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#c9a45c;color:#1f0b1b;border-radius:4px;padding:3px 7px}.pv-bar .pv-home{border:1px solid rgba(231,207,152,.4);border-radius:999px;padding:4px 11px;text-decoration:none}</style>
+</head>
+<body data-page="circle-welcome">
+<div class="pv-bar"><span class="pv-tag">Funnel preview</span><span>Coach Kelly G's new funnel suite, designed by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span><a class="pv-home" href="../">All funnels</a></div>
+<header class="nav dark">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="../assets/img/mark-gold.png" alt=""><span><span class="script">Coach Kelly G</span><small>Women’s Self-Leadership Coach</small></span></a>
+    <span class="small" style="opacity:.7">Founding member</span>
+  </div>
+</header>
+
+<section class="hero bg-plum on-dark grain center" style="padding-bottom:80px">
+  <div class="narrow">
+    <p class="kicker-script">The Composed Woman™</p>
+    <h1 data-first="Welcome to the Founders Circle, {first}.">Welcome to the Founders Circle.</h1>
+    <p class="lede">You said yes to yourself. Your welcome email is on its way with everything you need. <span data-circle-start>Your start date and session link will follow soon.</span></p>
+  </div>
+</section>
+
+<section class="section bg-cream">
+  <div class="container" style="max-width:980px">
+    <div class="center reveal">
+      <span class="eyebrow">Before we begin</span>
+      <h2>Three things to do <em>this week</em></h2>
+    </div>
+    <div style="display:grid;gap:22px;margin-top:46px">
+      <article class="card reveal" style="display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:start">
+        <span class="num" style="margin:0">01</span>
+        <div>
+          <h3>Take your Composure Assessment</h3>
+          <p class="muted">Rate each statement from 1 (strongly disagree) to 10 (strongly agree). You’ll take it again at the end of the five weeks so you can see how far you’ve come. Your answers go only to Kelly.</p>
+          <form class="assess" id="assess" style="margin-top:18px" novalidate>
+            <div id="stmts"></div>
+            <div class="total"><span>Your starting score</span><b><span id="tot">40</span>/80</b></div>
+            <div class="field">
+              <label for="behavior">One specific behavior you want to change</label>
+              <textarea id="behavior" name="behavior" required placeholder="Stop snapping at my husband… talk with my supervisor without getting defensive… say no to family without feeling guilty…"></textarea>
+              <div class="err">Give me a sentence or two</div>
+            </div>
+            <button class="btn btn-block" type="submit">Send my assessment to Kelly →</button>
+          </form>
+          <div class="assess done-box" id="assess-done" hidden>
+            <span class="eyebrow">Received</span>
+            <h3>Thank you. Your starting point is saved.</h3>
+            <p class="muted" style="margin:0">Kelly will read it before your first session.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" style="display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:start">
+        <span class="num" style="margin:0">02</span>
+        <div>
+          <h3>Save the time</h3>
+          <p class="muted">We meet live on Zoom for 75 minutes, once a week, for five weeks. <span data-circle-start>Your start date and session link arrive by email.</span> Find a quiet spot, bring water, and come as you are.</p>
+        </div>
+      </article>
+
+      <article class="card reveal" style="display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:start">
+        <span class="num" style="margin:0">03</span>
+        <div>
+          <h3>Join your private group</h3>
+          <p class="muted">Where your Founders Circle sisters connect between sessions. What’s shared in the group stays in the group.</p>
+          <div data-circle-group-wrap><a class="btn btn-plum" href="#" data-circle-group target="_blank" rel="noopener">Join the private group →</a></div>
+          <p class="small muted" style="margin-top:8px">Your group invitation link also comes in your welcome email.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-blush">
+  <div class="narrow center reveal">
+    <div class="ornament">✦</div>
+    <p class="quote-big">Becoming a composed woman isn’t about controlling everything around you. It’s about learning how to lead yourself through whatever is happening around you and within you.</p>
+    <p class="sig" style="margin-top:18px">Kelly G</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <img src="../assets/img/mark-gold.png" alt="" style="height:64px">
+    <span class="script">Coach Kelly G</span>
+    <div>Where Menopause, Mindset &amp; Leadership Meet</div>
+    <nav><a href="../legal.html#privacy">Privacy</a><a href="../legal.html#terms">Terms</a><a href="../legal.html#disclaimer">Disclaimer</a></nav>
+    <div>© <span data-year>2026</span> Coach Kelly G</div>
+  </div>
+</footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/funnel.js"></script>
+<script>
+(function () {
+  var STATEMENTS = [
+    "I recognize my emotional triggers.",
+    "I understand how menopause may be affecting me.",
+    "I know how to steady myself when overwhelmed.",
+    "I trust myself to handle difficult situations.",
+    "I can set boundaries without excessive guilt.",
+    "I communicate my needs with confidence.",
+    "I can respond rather than react under pressure.",
+    "I feel confident about the woman I’m becoming."
+  ];
+  var wrap = document.getElementById("stmts"), tot = document.getElementById("tot");
+  wrap.innerHTML = STATEMENTS.map(function (s, i) {
+    return '<div class="stmt"><label for="s' + i + '"><span>' + s + '</span><output id="o' + i + '">5</output></label>' +
+      '<input type="range" id="s' + i + '" name="s' + i + '" min="1" max="10" value="5"><div class="scale"><span>1 · Strongly disagree</span><span>10 · Strongly agree</span></div></div>';
+  }).join("");
+  function sum() {
+    var t = 0;
+    STATEMENTS.forEach(function (_, i) { var v = +document.getElementById("s" + i).value; document.getElementById("o" + i).textContent = v; t += v; });
+    tot.textContent = t; return t;
+  }
+  wrap.addEventListener("input", sum); sum();
+  document.getElementById("assess").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = document.getElementById("behavior"), field = b.closest(".field");
+    if (b.value.trim().length < 3) { field.classList.add("invalid"); b.focus(); return; }
+    field.classList.remove("invalid");
+    var data = { assessment: {}, assessmentTotal: sum(), behavior: b.value.trim(), assessmentType: "before" };
+    STATEMENTS.forEach(function (s, i) { data.assessment[s] = +document.getElementById("s" + i).value; });
+    if (window.KG_API) { KG_API.save({ circleAssessment: true }); KG_API.send("circle:assessment", data); }
+    this.hidden = true; document.getElementById("assess-done").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
