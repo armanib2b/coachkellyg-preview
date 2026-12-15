@@ -111,9 +111,49 @@
   document.querySelectorAll("[data-video]").forEach(function (box) {
     var url = (C.video || {})[box.getAttribute("data-video")];
     if (url && /\.(mp4|webm|mov)(\?|$)/i.test(url)) {
-      var poster = box.getAttribute("data-poster");
-      box.innerHTML = '<video controls playsinline preload="metadata"' + (poster ? ' poster="' + poster + '"' : "") + ' src="' + url + '" title="Video from Coach Kelly G"></video>';
+      var poster = box.getAttribute("data-poster"), auto = box.hasAttribute("data-autoplay");
+      box.innerHTML = '<video playsinline preload="' + (auto ? "auto" : "metadata") + '"' + (auto ? "" : " controls") +
+        (poster ? ' poster="' + poster + '"' : "") + ' src="' + url + '" title="Video from Coach Kelly G"></video>';
       var v = box.querySelector("video"), name = box.getAttribute("data-video"), sent = {};
+      if (auto) {
+        // 1) Try to start WITH sound (in-app browsers like Instagram/Facebook and some desktops allow it).
+        // 2) If the browser blocks sound, start muted with her burned-in captions and show "Tap to hear Kelly".
+        // 3) The visitor's first touch or click anywhere on the page turns the sound on and restarts from her first line.
+        var b = null, done = false;
+        var withSound = function (restart) {
+          if (done) return; done = true;
+          if (b) b.remove();
+          v.muted = false; v.controls = true; if (restart) v.currentTime = 0;
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+          send("video:sound", { video: name });
+          ["pointerdown", "keydown", "touchend"].forEach(function (ev) { document.removeEventListener(ev, onFirstTouch, true); });
+        };
+        var onFirstTouch = function (e) {
+          var t = e.target;
+          // a tap on a link, button or form does its own job; the video, its button and empty space turn the sound on
+          if (t.closest && t.closest("a[href]:not([href='#']), input, textarea, select, label, .modal, [data-open]") && !t.closest(".vsound")) return;
+          withSound(true);
+        };
+        var fallbackMuted = function () {
+          v.muted = true;
+          b = document.createElement("button");
+          b.type = "button"; b.className = "vsound";
+          b.innerHTML = '<span class="vsound-ic" aria-hidden="true"></span><span>Tap to hear Kelly</span>';
+          box.appendChild(b);
+          b.addEventListener("click", function (e) { e.stopPropagation(); withSound(true); });
+          ["pointerdown", "keydown", "touchend"].forEach(function (ev) { document.addEventListener(ev, onFirstTouch, true); });
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});   // Low Power Mode can block even this; the button still works
+        };
+        v.muted = false;
+        var first = v.play();
+        if (first && first.then) first.then(function () { done = true; v.controls = true; send("video:autoplay-sound", { video: name }); }, fallbackMuted);
+        else fallbackMuted();
+        // pause the silent preview when it's scrolled away, resume when it's back (saves data on phones)
+        if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+          if (!v.muted) return;
+          if (es[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+        }, { threshold: 0.25 }).observe(box);
+      }
       v.addEventListener("play", function () { if (!sent.play) { sent.play = 1; send("video:play", { video: name }); } });
       v.addEventListener("timeupdate", function () {
         var pct = v.duration ? Math.floor(v.currentTime / v.duration * 4) * 25 : 0;
@@ -429,8 +469,12 @@
     var mTarget = mHref && mHref.charAt(0) === "#" && mHref.length > 1 ? document.querySelector(mHref) : null;
     var typing = false, targetSeen = false;
     function syncCta() { mcta.classList.toggle("away", typing || targetSeen); }
-    if (mTarget && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { targetSeen = es[0].isIntersecting; syncCta(); }, { rootMargin: "0px 0px -20% 0px" }).observe(mTarget);
+    // the sticky button steps aside while its form is on screen, or (pages whose button opens a pop-up)
+    // while the top section with its own button and video is still in view
+    var mWatch = mTarget || (mcta.querySelector("[data-open]") && document.querySelector(".hero"));
+    if (mWatch && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { targetSeen = es[0].isIntersecting; syncCta(); },
+        mTarget ? { rootMargin: "0px 0px -20% 0px" } : { threshold: 0.35 }).observe(mWatch);
     }
     document.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { typing = true; syncCta(); } });
     document.addEventListener("focusout", function () { setTimeout(function () { typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ""); syncCta(); }, 50); });
