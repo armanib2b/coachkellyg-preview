@@ -16,7 +16,7 @@ window.KG_CONFIG = {
 
   // Kelly's videos (YouTube, Vimeo or Loom EMBED links). Empty = branded "video coming" frame.
   video: {
-    vsl: "../assets/video/training-pause-before-you-pop-off.mp4",   // free training on /training/watch.html (cut from her own recording, Dec 15)
+    vsl: "../assets/video/training-10-second-reset.mp4",   // her own training video (Dec 16 recording, edited)
     welcome: "",    // short hello on /reset/welcome.html
     upsell: "",     // 60-second Power Hour pitch on /shop/upgrade.html
     booked: "assets/video/crown-check-hello.mp4",   // Crown Check hello on /booked.html (cut from her own recording, Dec 15)
