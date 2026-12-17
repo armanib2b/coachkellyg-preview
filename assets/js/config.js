@@ -44,13 +44,13 @@ window.KG_CONFIG = {
     powerhour: "",          // Power Hour as a toolkit add-on $47 (bump at checkout = $64 with the toolkit, or one-click after)
     powerhour_solo: "",     // Power Hour on its own $59
     decks: "",              // Deck Duo $12
-    circle: ""              // The Composed Woman Founders Circle $297 (founding price)
+    circle: ""              // The Composed Woman Founding Circle $297 (founding member beta price)
   },
 
   // Workshop details for /workshop/
   workshop: {
     title: "Hello New Her: Feel Like Yourself Again",
-    dateLabel: "Thursday, January 21 · 7 PM ET",   // e.g. "Wednesday, January 28 · 7:00 PM ET"
+    dateLabel: "Thursday, January 21, 2027 · 7 PM ET",   // e.g. "Wednesday, January 28 · 7:00 PM ET"
     startISO: "2027-01-21T19:00:00-05:00",                          // e.g. "2027-01-28T19:00:00-05:00" (turns on the countdown + calendar file)
     joinUrl: ""                            // Zoom link, revealed on the thank-you page
   },
@@ -58,9 +58,9 @@ window.KG_CONFIG = {
   // Separate calendar for paid Power Hour clients (empty = built-in preview calendar)
   powerHourCalendarUrl: "",
 
-  // The Composed Woman(TM) Founders Circle (beta). Shown only through the post-workshop invitation.
+  // The Composed Woman(TM) Founding Circle (beta, 6 women). Shown only through the post-workshop invitation.
   circle: {
-    startLabel: "",          // e.g. "Begins Tuesday, February 9 · 7 PM ET" (empty = "Start date announced soon")
+    startLabel: "Begins Thursday, February 18, 2027 · 7 PM ET",          // e.g. "Begins Tuesday, February 9 · 7 PM ET" (empty = "Start date announced soon")
     groupUrl: ""             // link to the private group, shown on the welcome page once set
   },
 
@@ -82,7 +82,7 @@ window.KG_PRODUCTS = {
   powerhour_solo: { name: "The Power Hour: 60-Minute Personalized Empowerment Session", short: "Power Hour", price: 59, was: null, img: "kelly-portrait.jpg", grants: "powerhour",
                noUpsellSteps: true, note: "One 60-minute private video session with Coach Kelly G. You pick your time right after checkout.",
                includes: ["60-minute one-on-one video session", "Work through your unique challenges", "Mindfulness tools matched to what you're facing", "A personal plan you can use the same day"] },
-  circle:    { name: "The Composed Woman\u2122 Founders Circle", short: "Founders Circle", price: 297, was: 597, img: "kelly-hat.jpg" },
+  circle:    { name: "The Composed Woman\u2122 Founding Circle", short: "Founding Circle", price: 297, was: null, img: "kelly-hat.jpg" },
   decks:     { name: "The Deck Duo: Thrive & Conquer + Mindfully F.L.Y.", short: "Deck Duo", price: 12, was: 18, img: "deck-duo.png",
                bumpTitle: "Add the Deck Duo for $12 (normally $18)",
                bumpText: "Both of my card decks: symptom breakdowns for the hard days, plus F.L.Y. (First Love Yourself) affirmations for your mirror, journal or bag." }

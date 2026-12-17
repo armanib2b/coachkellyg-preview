@@ -397,7 +397,7 @@
     var st = new Date(W.startISO), en = new Date(st.getTime() + 75 * 60000);
     function f(d) { return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
     a.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(W.title + " with Coach Kelly G") +
-      "&dates=" + f(st) + "/" + f(en) + "&details=" + encodeURIComponent(W.joinUrl ? "Join on Zoom: " + W.joinUrl : "Your Zoom link arrives by email the day before and again one hour before we start.") +
+      "&dates=" + f(st) + "/" + f(en) + "&details=" + encodeURIComponent("7:00-8:00 PM ET live workshop. 8:00-8:15 PM ET optional Q&A with Kelly, so bring your questions.\n" + (W.joinUrl ? "Join on Zoom: " + W.joinUrl : "Your Zoom link arrives by email the day before and again one hour before we start.")) +
       "&location=" + encodeURIComponent(W.joinUrl || "Live on Zoom");
     a.addEventListener("click", function () { send("workshop:calendar", { kind: "google" }); });
   });
@@ -405,7 +405,7 @@
   /* ---------- stickiness: exit-intent saves ---------- */
   var EXIT = {
     reset: { img: "cover-reset.png", eyebrow: "Wait, Sis", title: "Before you go, take the <em>10-second</em> version", text: "Not ready for the full training? Grab my free 10-Second Reset guide: the exact pause I use before I say something I can't take back.", cta: "Send me the free Reset", href: "reset/?src=exit" },
-    call: { img: "kelly-portrait.jpg", eyebrow: "Quick question", title: "Did you grab your <em>Crown Check Call</em>?", text: "It's a free 15-minute clarity and discovery call. We'll check in on where you are, what's weighing on you, and what your next step could look like.", cta: "Start my Crown Check application", href: "apply.html?src=exit" },
+    call: { img: "kelly-portrait.jpg", eyebrow: "Quick question", title: "Did you grab your <em>Crown Check Call</em>?", text: "It's a free 30-minute clarity and discovery call. We'll check in on where you are, what's weighing on you, and what your next step could look like.", cta: "Start my Crown Check application", href: "apply.html?src=exit" },
     toolkit: { img: "cover-reset.png", eyebrow: "Wait, Sis", title: "Start with something <em>free</em>", text: "Not ready for the toolkit today? Take my 10-Second Reset guide on me, and come back when you're ready.", cta: "Get the free Reset", href: "reset/?src=exit-shop" },
     cart: { img: "cover-toolkit.png", eyebrow: "Your order is almost done", title: "Your toolkit is <em>waiting</em> for you", text: "You're one step away from symptom trackers, daily reset rituals and affirmation cards made for this exact season. Finish in under a minute.", cta: "Finish my order", href: "" }
   };
@@ -440,7 +440,7 @@
     if (lead.applied && !lead.booking) n = { t: "You're one step away", m: "Your application is in. Pick a time for your Crown Check Call.", c: "Pick my time", h: "book.html" };
     else if (lead.applyStarted && !lead.applied) n = { t: "Finish your application", m: "You're about 60 seconds from your free Crown Check Call.", c: "Finish now", h: "apply.html" };
     else if (lead.cart && P[lead.cart] && !owns(lead.cart)) n = { t: "Still in your cart", m: P[lead.cart].name + " is waiting for you.", c: "Finish my order", h: lead.cart === "circle" ? "circle/join.html" : "shop/checkout.html?p=" + lead.cart };
-    else if (lead.email && !lead.booking && document.body.hasAttribute("data-nudge-call")) n = { t: "Did you book your call yet?", m: "Your free 15-minute Crown Check Call with Kelly is still open.", c: "Start my application", h: "apply.html?src=nudge" };
+    else if (lead.email && !lead.booking && document.body.hasAttribute("data-nudge-call")) n = { t: "Did you book your call yet?", m: "Your free 30-minute Crown Check Call with Kelly is still open.", c: "Start my application", h: "apply.html?src=nudge" };
     if (n) {
       var el = document.createElement("aside");
       el.className = "nudge"; el.setAttribute("role", "status");
@@ -494,7 +494,7 @@
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
 
-  /* ---------- Founders Circle ---------- */
+  /* ---------- Founding Circle ---------- */
   var CC = C.circle || {};
   document.querySelectorAll("[data-circle-start]").forEach(function (el) { if (CC.startLabel) el.textContent = CC.startLabel; });
   document.querySelectorAll("[data-circle-group]").forEach(function (a) { if (CC.groupUrl) a.href = CC.groupUrl; else a.closest("[data-circle-group-wrap]") && (a.closest("[data-circle-group-wrap]").hidden = true); });

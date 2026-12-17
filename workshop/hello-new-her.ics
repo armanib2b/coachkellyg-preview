@@ -5,11 +5,11 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hello-new-her-20270122T000000Z@daughterruthbrand.com
-DTSTAMP:20261215T202824Z
+DTSTAMP:20261217T173750Z
 DTSTART:20270122T000000Z
 DTEND:20270122T011500Z
 SUMMARY:Hello New Her: Feel Like Yourself Again with Coach Kelly G
-DESCRIPTION:Your Zoom link arrives by email the day before and again one hour before we start.
+DESCRIPTION:7:00-8:00 PM ET live workshop. 8:00-8:15 PM ET optional Q&A with Kelly\, so bring your questions.\nYour Zoom link arrives by email the day before and again one hour before we start.
 LOCATION:Live on Zoom
 BEGIN:VALARM
 TRIGGER:-PT1H
