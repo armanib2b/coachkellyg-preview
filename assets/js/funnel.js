@@ -210,6 +210,22 @@
     a.addEventListener("click", function () { send("download:" + a.getAttribute("data-download")); });
   });
 
+  /* ---------- free journal: one tasteful footer link on entry pages, never on money/private steps ---------- */
+  (function () {
+    var hide = ["journal-optin", "journal-welcome", "reset-welcome", "checkout", "upsell", "thanks", "workshop-thanks", "booked", "powerhour-intake", "circle", "circle-welcome", "emails", "roadmap", "legal", "hub"];
+    if (hide.indexOf(PAGE) > -1) return;
+    var foot = document.querySelector("footer.footer .container");
+    if (!foot || foot.querySelector("[data-journal-foot]")) return;
+    var a = document.createElement("a");
+    a.href = ROOT + "journal/";
+    a.className = "foot-freebie";
+    a.setAttribute("data-journal-foot", "");
+    a.innerHTML = "✦  Free download: <b>A Powerful Pause</b>, my mindful menopause journal →";
+    a.addEventListener("click", function () { send("nav:journal", { from: PAGE }); });
+    var anchor = foot.querySelector("nav");
+    foot.insertBefore(a, anchor || foot.firstChild);
+  })();
+
   /* ---------- one-click upsells / downsells ---------- */
   document.querySelectorAll("[data-buy]").forEach(function (b) {
     b.addEventListener("click", function (e) {
