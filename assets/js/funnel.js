@@ -351,7 +351,21 @@
   var calUrl = isPH ? C.powerHourCalendarUrl : C.calendarUrl;
   if (cal) {
     if (isPH) cal.setAttribute("data-next", (cal.getAttribute("data-next") || "booked.html") + "?call=powerhour");
-    if (calUrl) {
+    if (calUrl && /stan\.store/.test(calUrl)) {
+      // Stan pages can't be embedded: keep our branded side card and open her real calendar in a new tab
+      var main = cal.querySelector(".cal-main");
+      main.classList.add("cal-out");
+      main.innerHTML = '<p class="eyebrow" style="margin-bottom:6px">Pick your time</p>' +
+        '<h3 style="font-size:2rem;margin:0 0 10px">Choose a time on Kelly&rsquo;s calendar</h3>' +
+        '<p class="muted" style="margin:0 0 22px">Her calendar opens in a new tab. Pick the time that works for you, then come back here for your next steps.</p>' +
+        '<a class="btn btn-block" href="' + calUrl + '" target="_blank" rel="noopener" data-cal-open>Open Kelly&rsquo;s calendar &rarr;</a>' +
+        '<button type="button" class="btn btn-ghost btn-block" style="margin-top:12px" data-cal-done>I booked my time</button>' +
+        '<p class="small muted" style="margin:14px 0 0">Your confirmation and video link come by email as soon as you book.</p>';
+      main.querySelector("[data-cal-open]").addEventListener("click", function () { send(isPH ? "booking:powerhour:open" : "booking:open"); });
+      main.querySelector("[data-cal-done]").addEventListener("click", function () {
+        var o = {}; o[isPH ? "phBooking" : "booking"] = "the time you picked"; save(o); send(isPH ? "booking:powerhour" : "booking"); go(cal.getAttribute("data-next"));
+      });
+    } else if (calUrl) {
       var sep = calUrl.indexOf("?") > -1 ? "&" : "?";
       var pre = "name=" + encodeURIComponent(((lead.first || "") + " " + (lead.last || "")).trim()) + "&email=" + encodeURIComponent(lead.email || "");
       cal.innerHTML = '<iframe src="' + calUrl + sep + pre + '" style="width:100%;min-height:760px;border:0;border-radius:20px;background:#fff" title="Book your Crown Check Call"></iframe>';

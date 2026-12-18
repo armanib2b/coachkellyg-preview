@@ -303,6 +303,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--gold-deep)}
 .cal-side{background:var(--plum-800);color:var(--cream);padding:36px}
 .cal-side img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:18px}
 .cal-main{padding:32px}
+.cal-out{display:flex;flex-direction:column;justify-content:center}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 22px;text-align:center}
 .days .dow{font:600 .62rem/1 var(--sans);letter-spacing:.14em;color:var(--ink-soft);padding:6px 0}
 .day{padding:10px 0;border-radius:10px;font-weight:600;font-size:.9rem;border:1px solid transparent;background:none;cursor:pointer;color:var(--ink);font-family:inherit}

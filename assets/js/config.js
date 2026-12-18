@@ -12,7 +12,7 @@ window.KG_CONFIG = {
 
   // Booking calendar shown on book.html (Calendly, Cal.com, Google booking page, etc.).
   // Leave empty to show the built-in preview calendar.
-  calendarUrl: "",
+  calendarUrl: "https://stan.store/CoachKellyG/p/crown-check-call",   // her free 30-minute Crown Check Call on Stan (opens in a new tab: Stan pages can't be embedded)
 
   // Kelly's videos (YouTube, Vimeo or Loom EMBED links). Empty = branded "video coming" frame.
   video: {
@@ -52,7 +52,7 @@ window.KG_CONFIG = {
     title: "Hello New Her: Feel Like Yourself Again",
     dateLabel: "Thursday, January 21, 2027 · 7 PM ET",   // e.g. "Wednesday, January 28 · 7:00 PM ET"
     startISO: "2027-01-21T19:00:00-05:00",                          // e.g. "2027-01-28T19:00:00-05:00" (turns on the countdown + calendar file)
-    joinUrl: ""                            // Zoom link, revealed on the thank-you page
+    joinUrl: "https://us06web.zoom.us/j/84850741008?pwd=rG0Amqtt1BcZ5aTT6kFjhGf7efTtU1.1"   // her Zoom webinar link (Zoom asks each guest to register, then emails their personal join link)
   },
 
   // Separate calendar for paid Power Hour clients (empty = built-in preview calendar)
