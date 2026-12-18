@@ -62,7 +62,7 @@ window.KG_CONFIG = {
   // The Composed Woman(TM) Founding Circle (beta, 6 women). Shown only through the post-workshop invitation.
   circle: {
     startLabel: "Begins Thursday, February 18, 2027 · 7 PM ET",          // e.g. "Begins Tuesday, February 9 · 7 PM ET" (empty = "Start date announced soon")
-    groupUrl: ""             // link to the private group, shown on the welcome page once set
+    groupUrl: "https://fb.me/g/7Vb8bc7Gq/HJNdwKt5"   // her private Facebook group "The Composed Woman - Founding Circle" (Dec 18)
   },
 
   contactEmail: "kellyg@daughterruthbrand.com"
