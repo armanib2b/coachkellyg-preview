@@ -26,7 +26,7 @@ window.KG_CONFIG = {
   // Where the free downloads live (PDF links). Defaults point at her current Stan Store pages.
   downloads: {
     reset: "https://stan.store/CoachKellyG/p/pause-before-you-pop-off-the-10second-reset-",
-    journal: "https://stan.store/CoachKellyG/p/a-powerful-pause-a-mindful-menopause-journal"
+    journal: "assets/downloads/a-powerful-pause-journal.pdf"   // her 32-page "A Powerful Pause" journal, hosted here for an instant free download
   },
 
   // Best option for the cart: a small checkout endpoint that creates a Stripe Checkout session

@@ -206,7 +206,7 @@
     }
   });
   document.querySelectorAll("[data-download]").forEach(function (a) {
-    var url = (C.downloads || {})[a.getAttribute("data-download")]; if (url) a.href = url;
+    var url = (C.downloads || {})[a.getAttribute("data-download")]; if (url) a.href = /^https?:/.test(url) ? url : ROOT + url;
     a.addEventListener("click", function () { send("download:" + a.getAttribute("data-download")); });
   });
 
