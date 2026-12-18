@@ -13,6 +13,7 @@
 <style>
   .choose{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
   .choose .offer{height:100%}
+  .choose:has(> .offer:only-child){grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
   .choose .best{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.25),var(--shadow)}
   @media (max-width:860px){.choose{grid-template-columns:1fr}}
   .choose .offer .offer-body{text-align:left}
@@ -108,7 +109,7 @@
       <h2>Choose your <em>Power Hour</em></h2>
     </div>
     <div class="choose">
-      <div class="offer best reveal">
+      <div class="offer best reveal" data-needs-pay="toolkit_powerhour">
         <div class="offer-head"><span class="eyebrow">Power Hour + Menopause Reset Toolkit</span><span class="save-tag">Best value</span></div>
         <div class="offer-body">
           <div class="price"><span class="now">$64</span></div>
@@ -139,7 +140,7 @@
         </div>
       </div>
     </div>
-    <div class="owner reveal">
+    <div class="owner reveal" data-needs-pay="powerhour">
       <div>
         <h3>Already purchased the Menopause Reset Toolkit?</h3>
         <p class="muted">You&rsquo;ve invested in the tools. Now let&rsquo;s put them into action. As a Toolkit owner, you qualify for a special <b>$47</b> Power Hour implementation session.</p>
@@ -169,7 +170,7 @@
     <div class="center reveal"><span class="eyebrow">Questions</span><h2>Before you <em>book</em></h2></div>
     <div class="faq" style="margin-top:40px">
       <details><summary>What&rsquo;s the difference between the Crown Check Call and the Power Hour?</summary><p>The complimentary 30-minute Crown Check Call helps us explore what you&rsquo;re experiencing and determine what support may be appropriate for you.</p><p>The Power Hour is a paid, 60-minute working session where we focus on a specific challenge, personalize strategies and develop an actionable plan together.</p></details>
-      <details><summary>Do I need to purchase the Toolkit first?</summary><p>No. You can book a standalone Power Hour or purchase both together for a discounted investment of $64.</p></details>
+      <details data-needs-pay="toolkit_powerhour"><summary>Do I need to purchase the Toolkit first?</summary><p>No. You can book a standalone Power Hour or purchase both together for a discounted investment of $64.</p></details>
       <details><summary>How should I prepare?</summary><p>Think about one situation, challenge or pattern you&rsquo;d like to work through. Complete your short intake form before our session and bring your Toolkit if you&rsquo;ve purchased one.</p></details>
       <details><summary>What happens after I purchase?</summary><p>You&rsquo;ll be directed to select your appointment and receive a confirmation email with your video meeting details and intake form.</p></details>
       <details><summary>Can I reschedule my appointment?</summary><p>Yes. Please reschedule at least 24 hours before your session.</p></details>

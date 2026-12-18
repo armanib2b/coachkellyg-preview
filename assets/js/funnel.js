@@ -49,6 +49,34 @@
   paint();
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- Stan Store: every buy button goes straight to her Stan checkout ---------- */
+  var PAY = C.pay || {};
+  var STAN = Object.keys(PAY).some(function (k) { return /stan\.store/.test(PAY[k]); });
+  var ON_PREVIEW = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) && !qs.has("aslive");   // ?aslive shows the live behaviour on a preview
+  function payFor(p, add) {   // product key (+ optional add-on) → her Stan link, or ""
+    if (p === "powerhour" && !owns("toolkit")) p = "powerhour_solo";
+    return PAY[add ? p + "_" + add : p] || "";
+  }
+  if (STAN) {
+    // checkout.html?p=… and circle/join.html links jump straight to the matching Stan product
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
+      if (u.origin !== location.origin) return;
+      var s = /\/circle\/join\.html$/.test(u.pathname) ? PAY.circle : /\/checkout\.html$/.test(u.pathname) ? payFor(u.searchParams.get("p") || "toolkit", u.searchParams.get("add")) : "";
+      if (!s) return;
+      a.href = s; a.removeAttribute("target");
+      a.addEventListener("click", function () { send("stan:open", { url: s }); });
+    });
+    // landing on our own checkout for something Stan sells (old link, cart nudge): hand off to Stan
+    var coEl = document.querySelector("[data-checkout]");
+    if (coEl) {
+      var direct = payFor(P[qs.get("p")] ? qs.get("p") : coEl.getAttribute("data-checkout"), qs.get("add"));
+      if (direct) { document.documentElement.style.visibility = "hidden"; location.replace(direct); }
+    }
+    // offers Stan can't charge yet ($64 bundle, $47 owner session) stay off the live site until their link is set
+    if (!ON_PREVIEW) document.querySelectorAll("[data-needs-pay]").forEach(function (el) { if (!PAY[el.getAttribute("data-needs-pay")]) el.remove(); });
+  }
+
   /* ---------- phone formatting ---------- */
   document.addEventListener("input", function (e) {
     var inp = e.target; if (!inp.matches || !inp.matches('input[type="tel"]')) return;

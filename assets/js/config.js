@@ -38,13 +38,14 @@ window.KG_CONFIG = {
   // and at checkout when no endpoint is set). Empty = preview mode.
   // Today these products sell on her Stan Store; swap in Stripe links when ready.
   pay: {
-    toolkit: "",            // Menopause Reset Toolkit $17
+    toolkit: "https://stan.store/CoachKellyG/p/menopause-reset-toolkit",            // Menopause Reset Toolkit $17 (Stan)
     toolkit_cortisol: "",   // Toolkit + Cortisol mini guide (order bump) $24
-    cortisol: "",           // Sis, It's Your Cortisol $7
+    cortisol: "https://stan.store/CoachKellyG/p/sis-its-your-cortisol",           // Sis, It's Your Cortisol $7 (Stan)
     powerhour: "",          // Power Hour as a toolkit add-on $47 (bump at checkout = $64 with the toolkit, or one-click after)
-    powerhour_solo: "",     // Power Hour on its own $59
+    powerhour_solo: "https://stan.store/CoachKellyG/p/menopause-power-hour11-support-with-coach-kellyg",     // Power Hour on its own $59 (Stan: pay + pick a time in one step)
     decks: "",              // Deck Duo $12
-    circle: ""              // The Composed Woman Founding Circle $297 (founding member beta price)
+    circle: "https://stan.store/CoachKellyG/p/the-composed-woman--founding-circle",              // The Composed Woman Founding Circle $297 (Stan)
+    toolkit_powerhour: ""   // Toolkit + Power Hour bundle $64: not on Stan yet. While empty, the bundle and the $47 owner offer stay hidden on the live site
   },
 
   // Workshop details for /workshop/
@@ -56,7 +57,7 @@ window.KG_CONFIG = {
   },
 
   // Separate calendar for paid Power Hour clients (empty = built-in preview calendar)
-  powerHourCalendarUrl: "",
+  powerHourCalendarUrl: "https://stan.store/CoachKellyG/p/menopause-power-hour11-support-with-coach-kellyg",
 
   // The Composed Woman(TM) Founding Circle (beta, 6 women). Shown only through the post-workshop invitation.
   circle: {

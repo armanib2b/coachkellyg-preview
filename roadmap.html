@@ -148,7 +148,7 @@ var FLOW = [
   { t: "Remind",          s: "prog", d: "Reminders written" },
   { t: "Workshop",        s: "prog", d: "Thu, Jan 21 · 7 PM ET" },
   { t: "Founding Circle", s: "done", d: "$297 · 6 seats · Feb 18" },
-  { t: "Checkout",        s: "prog", d: "Secure payment" },
+  { t: "Checkout",        s: "done", d: "Secure payment" },
   { t: "Welcome",         s: "prog", d: "Welcome page + assessment" },
   { t: "Sessions",        s: "prog", d: "Invites written" }
 ];
@@ -166,7 +166,7 @@ var CHECK = [
     { s: "done", t: "Founding Circle invitation page", n: "Rebuilt in your order from your Dec 16 notes: six women, $297, begins February 18, 2027, enrollment closes January 28, 2027. Sent after the workshop.", link: "circle/" },
     { s: "done", t: "Founding Circle checkout (6 seats, beta, dates) and welcome page with the Composure Assessment", link: "circle/welcome.html" },
     { s: "done", t: "Founding Circle start date", n: "Thursday, February 18, 2027 at 7 PM ET, on every page and email." },
-    { s: "prog", t: "Checkout", n: "Custom checkout is built. Connecting it to your payment account is next.", link: "shop/checkout.html?p=toolkit" }
+    { s: "done", t: "Checkout", n: "Connected December 17: every buy button goes straight to your Stan Store, so real payments go to you. Toolkit $17, Cortisol guide $7, Power Hour $59 (pays and picks a time in one step) and the Founding Circle $297.", link: "shop/power-hour.html" }
   ]},
   { group: "After they join", items: [
     { s: "prog", t: "Welcome email + Founding Circle invitation emails", n: "Updated with your dates and wording. Ready for your OK.", link: "emails.html" },
@@ -197,7 +197,9 @@ var NEEDS = [
   { s: "done", t: "Your one-on-one call video", n: "Made from your workshop recording. It plays on the page after someone books their Crown Check Call." },
   { s: "done", t: "Founding Circle details, dates and page order (your Dec 16 notes)" },
   { s: "next", t: "Your private Founding Circle community link", n: "Shows on the welcome page and in the welcome email. Needed before February 18." },
-  { s: "next", t: "One short setup call: payments, email and calendar", n: "We connect your Stripe, your email platform and your Google Calendar together. About 30 minutes. Your Crown Check booking is already live through your Stan Store calendar." },
+  { s: "next", t: "Add two prices to your Stan Store and send me the links", n: "The $64 Power Hour + Toolkit bundle and the $47 Toolkit owner Power Hour. Stan doesn't have them yet, so those two offers stay hidden on your live page until you send the links. Everything else is live." },
+  { s: "next", t: "Paste two links into your Stan confirmations", n: "Power Hour confirmation: your intake form, reset.daughterruthbrand.com/shop/power-hour-intake.html. Founding Circle confirmation: your welcome page and Composure Assessment, reset.daughterruthbrand.com/circle/welcome.html." },
+  { s: "next", t: "One short setup call: email", n: "We connect your email platform so your reminders and follow-ups send from you. About 30 minutes. Payments and bookings already run through your Stan Store." },
   { s: "next", t: "A quick look at your emails and texts", n: "Read them on your emails page. Reply \"approved\" or send any changes." },
   { s: "next", t: "Optional: real testimonials you have permission to use", n: "We'll turn the hidden testimonial sections back on." },
   { s: "done", t: "Subdomains added in GoDaddy" },
