@@ -231,11 +231,26 @@
       rows += '<div class="line-item total"><span>Total today</span><span>' + money(t) + "</span></div>";
       co.querySelector("[data-lines]").innerHTML = rows;
       co.querySelectorAll("[data-total]").forEach(function (el) { el.textContent = money(t); });
+      sessionMode(items);
+    }
+    // Kelly's Power Hour wording: confirmation (not download), schedule after purchase, bundle title
+    var plain = {};
+    function setText(sel, txt) { co.querySelectorAll(sel).forEach(function (el) { if (!(sel in plain)) plain[sel] = el.innerHTML; el.innerHTML = txt == null ? plain[sel] : txt; }); }
+    function sessionMode(items) {
+      var ph = items.some(function (k) { return k === "powerhour" || k === "powerhour_solo"; });
+      var bundle = ph && items.indexOf("toolkit") >= 0;
+      setText("[data-email-label]", ph ? "Email for your confirmation" : null);
+      setText("[data-access-line]", ph ? "Schedule immediately after purchase" : null);
+      setText("[data-btn-label]", ph ? "Purchase &amp; Schedule My Session" : null);
+      setText("[data-prod-name]", bundle ? "Power Hour + Menopause Reset Toolkit" : null);
+      setText("[data-checkout-note]", bundle ? "Get the tools and the personalized guidance to help you put them into action. You&rsquo;ll schedule immediately after purchase." : null);
+      setText("[data-includes]", bundle ? "<li>60-minute private coaching session</li><li>Complete Menopause Reset Toolkit</li><li>Personalized Toolkit implementation</li><li>Individualized action plan</li>" : null);
     }
     // product-specific details on the shared checkout page
     if (prod.note) co.querySelectorAll("[data-checkout-note]").forEach(function (el) { el.textContent = prod.note; });
     if (prod.includes) co.querySelectorAll("[data-includes]").forEach(function (el) { el.innerHTML = prod.includes.map(function (i) { return "<li>" + i + "</li>"; }).join(""); });
     if (prod.noUpsellSteps) co.querySelectorAll("[data-steps]").forEach(function (el) { el.hidden = true; });
+    plain = {};
     // ?add=<bump> arrives with that add-on already ticked (e.g. Power Hour + Toolkit for $64)
     var pre = qs.get("add");
     if (pre) bumpWrap.querySelectorAll("input").forEach(function (i) { if (i.value === pre) { i.checked = true; i.closest(".bump").classList.add("on"); } });
@@ -318,6 +333,8 @@
   /* ---------- booking ---------- */
   var isPH = qs.get("call") === "powerhour";
   if (isPH) document.querySelectorAll("[data-call-title]").forEach(function (el) { el.textContent = el.getAttribute("data-call-title"); });
+  if (!isPH) document.querySelectorAll("[data-only-ph]").forEach(function (el) { el.remove(); });
+  if (isPH) document.querySelectorAll("[data-ph-off]").forEach(function (el) { el.remove(); });
   if (isPH) {
     // the Crown Check hello video isn't for Power Hour bookings: drop that step and renumber
     document.querySelectorAll("[data-hide-ph]").forEach(function (el) {

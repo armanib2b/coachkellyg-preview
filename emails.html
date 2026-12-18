@@ -90,6 +90,13 @@ var GROUPS = [
   { when: "1 day before", subj: "See you tomorrow", prev: "Your Crown Check Call is tomorrow.",
     body: "Hey {first name},\n\nJust a reminder that our Crown Check Call is tomorrow at {call time} ET.\n\nVideo link: {call link}\n\nIf something comes up, please reply at least 24 hours ahead so another woman can have the spot.\n\nCoach Kelly G",
     sms: "Reminder: your Crown Check Call is in 1 hour. Link: {call link}" }
+ ]},
+ { title: "The Power Hour", sub: "Paid 60-minute session: confirmation and your follow-up plan", mails: [
+  { when: "Right after she books her time", subj: "Your Power Hour is booked, {first name}", prev: "Your video link and intake form are inside.",
+    body: "Hey {first name},\n\nYour Power Hour is booked for {session date and time} ET.\n\nVideo meeting link: {meeting link}\nYour intake form: {intake form link}\n\nBefore our session, think about one situation, challenge or pattern you'd like to work through, and complete your short intake form so we can make the most of our hour together.\n\nBring your completed intake form, any relevant notes and your Toolkit, if purchased.\n\nNeed to reschedule? Please do it at least 24 hours before your session: {reschedule link}\n\nSixty minutes. Let's put the focus back on you.\n\nCoach Kelly G",
+    sms: "Your Power Hour with Coach Kelly G is booked for {session date and time} ET. Video link and intake form are in your email. Reply STOP to opt out." },
+  { when: "After the session · optional, written by Kelly for each client", subj: "Your seven-day action plan", prev: "Where to start, day by day.",
+    body: "Hey {first name},\n\nThank you for our Power Hour today. Here's your personalized seven-day action plan, so you know exactly where to start.\n\nThe challenge we worked on: {challenge}\n\nYour three next steps:\n1. {step one}\n2. {step two}\n3. {step three}\n\nYour seven days:\nDay 1: {action}\nDay 2: {action}\nDay 3: {action}\nDay 4: {action}\nDay 5: {action}\nDay 6: {action}\nDay 7: {action}\n\nCome back to this plan whenever a similar situation shows up.\n\nCoach Kelly G" }
  ]}
 ];
 document.getElementById("mails").innerHTML = GROUPS.map(function (g) {
