@@ -54,7 +54,7 @@
   var STAN = Object.keys(PAY).some(function (k) { return /stan\.store/.test(PAY[k]); });
   var ON_PREVIEW = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) && !qs.has("aslive");   // ?aslive shows the live behaviour on a preview
   function payFor(p, add) {   // product key (+ optional add-on) → her Stan link, or ""
-    if (p === "powerhour" && !owns("toolkit")) p = "powerhour_solo";
+    if (p === "powerhour" && !PAY.powerhour && !owns("toolkit")) p = "powerhour_solo";   // her Stan $47 page is for Toolkit owners
     return PAY[add ? p + "_" + add : p] || "";
   }
   if (STAN) {

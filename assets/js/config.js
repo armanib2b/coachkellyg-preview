@@ -41,11 +41,11 @@ window.KG_CONFIG = {
     toolkit: "https://stan.store/CoachKellyG/p/menopause-reset-toolkit",            // Menopause Reset Toolkit $17 (Stan)
     toolkit_cortisol: "",   // Toolkit + Cortisol mini guide (order bump) $24
     cortisol: "https://stan.store/CoachKellyG/p/sis-its-your-cortisol",           // Sis, It's Your Cortisol $7 (Stan)
-    powerhour: "",          // Power Hour as a toolkit add-on $47 (bump at checkout = $64 with the toolkit, or one-click after)
+    powerhour: "https://stan.store/CoachKellyG/p/the-power-hour-discounted-for-toolkit-owners",          // Toolkit owner Power Hour $47 (Stan, pay + pick a time) (bump at checkout = $64 with the toolkit, or one-click after)
     powerhour_solo: "https://stan.store/CoachKellyG/p/menopause-power-hour11-support-with-coach-kellyg",     // Power Hour on its own $59 (Stan: pay + pick a time in one step)
     decks: "",              // Deck Duo $12
     circle: "https://stan.store/CoachKellyG/p/the-composed-woman--founding-circle",              // The Composed Woman Founding Circle $297 (Stan)
-    toolkit_powerhour: ""   // Toolkit + Power Hour bundle $64: not on Stan yet. While empty, the bundle and the $47 owner offer stay hidden on the live site
+    toolkit_powerhour: "https://stan.store/CoachKellyG/p/menopause-reset-toolkit--power-hour-"   // Toolkit + Power Hour bundle $64 (Stan)
   },
 
   // Workshop details for /workshop/
