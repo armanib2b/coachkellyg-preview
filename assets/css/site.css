@@ -627,3 +627,17 @@ p,li,.lede,blockquote,.friction,.consent-note{text-wrap:pretty}
 .feat h3{font-size:1.4rem;line-height:1.25;margin:0 0 10px}
 .feat p{margin:0;opacity:.9}
 @media (max-width:760px){.feat{padding:20px 20px}}
+
+/* Kit (ConvertKit) embedded form, restyled to match the brand inside .form-card */
+.kit-card .formkit-form{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.kit-card .formkit-form *{font-family:var(--sans,Montserrat,sans-serif)!important}
+.kit-card .formkit-header,.kit-card .formkit-subheader,.kit-card .formkit-image,.kit-card .formkit-guarantee{display:none!important}
+.kit-card .formkit-fields{display:flex;flex-direction:column;gap:12px;margin:0}
+.kit-card .formkit-field{width:100%;margin:0!important}
+.kit-card .formkit-input{width:100%!important;box-sizing:border-box;padding:14px 16px!important;border:1px solid var(--line,#e4d9cf)!important;border-radius:12px!important;background:#fff!important;color:var(--ink,#2b2430)!important;font-size:1rem!important}
+.kit-card .formkit-input:focus{outline:none!important;border-color:var(--gold,#c9a45c)!important;box-shadow:0 0 0 3px rgba(201,164,92,.2)!important}
+.kit-card .formkit-submit{width:100%!important;margin-top:4px!important;padding:15px 18px!important;border-radius:999px!important;background:linear-gradient(180deg,#d9b872,#c29a46)!important;color:#2e1228!important;font-weight:700!important;font-size:1rem!important;border:0!important;cursor:pointer}
+.kit-card .formkit-submit span{color:#2e1228!important}
+.kit-card .formkit-submit:hover{filter:brightness(1.05)}
+.kit-card .formkit-powered-by-convertkit-container{margin-top:10px!important;opacity:.5}
+.kit-card .formkit-alert{border-radius:10px!important;margin:10px 0 0!important}
