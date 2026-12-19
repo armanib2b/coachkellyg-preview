@@ -641,3 +641,8 @@ p,li,.lede,blockquote,.friction,.consent-note{text-wrap:pretty}
 .kit-card .formkit-submit:hover{filter:brightness(1.05)}
 .kit-card .formkit-powered-by-convertkit-container{margin-top:10px!important;opacity:.5}
 .kit-card .formkit-alert{border-radius:10px!important;margin:10px 0 0!important}
+
+/* stronger override to beat Kit's scoped button styles */
+.kit-card .formkit-form[data-uid] .formkit-submit,
+.kit-card .formkit-form[data-uid] .formkit-submit:hover{background:#c29a46!important;background-color:#c29a46!important;background-image:none!important;color:#2e1228!important;border:0!important;border-radius:999px!important;font-weight:700!important}
+.kit-card .formkit-form[data-uid] .formkit-submit *{color:#2e1228!important}
